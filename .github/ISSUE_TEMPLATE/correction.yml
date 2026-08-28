@@ -1,0 +1,97 @@
+name: Data correction
+description: Something in the dataset is wrong or incomplete for a country you know
+title: "[Correction] "
+labels: ["correction", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks — reports from people who live with the wiring are the most
+        valuable input this project gets.
+
+        You do **not** need a citation. "I live here and my flat has X" is a
+        legitimate and useful report. Just tell us what you are basing it on
+        so it can be weighted correctly.
+
+  - type: input
+    id: country
+    attributes:
+      label: Country or territory
+      placeholder: e.g. Brazil, Hong Kong, Puerto Rico
+    validations:
+      required: true
+
+  - type: input
+    id: region
+    attributes:
+      label: Region, state or city (if it matters)
+      description: Leave blank if this applies country-wide.
+      placeholder: e.g. Bahia; Hokkaido; northern regions only
+
+  - type: dropdown
+    id: field
+    attributes:
+      label: What is wrong?
+      options:
+        - Supply voltage
+        - Frequency
+        - Socket / plug types in current use
+        - Legacy sockets still found in older buildings
+        - How the country varies internally (regional / mixed / transitional)
+        - Plug-into-socket compatibility or earthing
+        - Device class information
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should it say?
+      description: Describe what is actually the case, as specifically as you can.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: basis
+    attributes:
+      label: What are you basing this on?
+      description: All of these are welcome. They are simply weighted differently.
+      options:
+        - I live there
+        - I work in the electrical or construction trade there
+        - A local regulation, standard or utility publication
+        - I lived there previously
+        - I visited recently
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: when
+    attributes:
+      label: Roughly when was this true?
+      description: >
+        Important for countries mid-transition — a description of the wiring
+        ten years ago may describe a change since completed.
+      placeholder: e.g. currently; as of 2024; when I lived there 2015-2019
+    validations:
+      required: true
+
+  - type: textarea
+    id: source
+    attributes:
+      label: Anything we can look at? (optional)
+      description: >
+        A link to a regulation, utility page, or standards document; a photo
+        of a socket; a forum thread. Entirely optional.
+
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: Before submitting
+      options:
+        - label: >
+            I understand this dataset is published under CC BY 4.0 and that my
+            report may be used to correct it.
+          required: true
