@@ -7,6 +7,12 @@ Licensed **CC BY 4.0**. Use it, republish it, build on it; please attribute.
 
 > **Status: in progress. No fact tables are published yet.**
 >
+> **This repository publishes only rows a person has verified against a
+> source.** The website is less strict — it also publishes rows where two
+> general references agree, labelled as such. That distinction is deliberate:
+> a travel site saying "two references agree" is useful and honest; an open
+> dataset asserting the same thing as fact is not.
+>
 > This repository will not publish a copy of the Wikipedia mains-electricity
 > table. That table is public, well maintained, and nobody needs it
 > republished. What is intended here is the material that does not exist as
@@ -55,33 +61,28 @@ Grades are derived from the evidence, not asserted:
 
 | Grade | Meaning |
 |---|---|
-| `high` | One first-party source (national standards body, regulator or utility), Wikipedia does not disagree, the country has no internal variation, and a person has not flagged it |
-| `medium` | Wikipedia-only; or only a secondary source such as a government travel advisory; or minor disagreement between sources. **Most rows are here, and each carries a review flag until a person checks it** |
-| `low` | Unresolved conflict between sources |
-| `unverified` | No source attached yet |
+| `verified` | A person checked this row against a source and signed it off |
+| `concordant` | Two general references agree. Not independently confirmed |
+| `single_source` | Only one reference carries it |
+| `conflict` | The references disagree — unsettled |
+| `unknown` | Neither reference has it |
 
 Two notes on method, since they affect how much weight the grades deserve:
 
-**Wikipedia can support `medium`, and can veto `high`.** This changed on
-2026-08-29 and the reason is worth stating plainly, because the earlier rule
-was stricter.
+**Two general references, compared.** Every country row records what
+Wikipedia and worldstandards.eu each say. Where they agree the row is
+`concordant`; where they disagree it is `conflict` and goes to a person.
 
-Originally Wikipedia was veto-only: able to block a `high` grade, never to
-support one. That is the right rule if national authorities publish the
-facts. A verification pilot found they largely do not — a systematic sample
-of 20 countries yielded a usable first-party quote for **two**. Standards
-bodies sell the documents containing the number; utilities keep it off the
-web. Veto-only would therefore have left roughly nine countries in ten
-permanently `unverified`, and an empty dataset is not a rigorous one.
+They are not fully independent — Wikipedia's article cites worldstandards
+thirteen times — so agreement here is described as **concordance, never
+corroboration**. Two sources that sometimes copy each other agreeing is a
+weaker claim than two that never do, and the vocabulary says so.
 
-So Wikipedia now sets a floor of `medium` where nothing better exists. What
-did **not** change:
-
-- It still cannot support `high`. That still needs a first-party source.
-- It still vetoes: disagreement drops a row to `low`, whatever else agrees.
-- A Wikipedia-only row stays in the review queue until a person signs it off.
-- Agreement is never counted as corroboration. `medium` claims one source,
-  named — which is exactly what it is.
+Voltages are compared within IEC's ±10% band, because 220 V and 230 V are one
+nominal supply described two ways rather than a disagreement. Socket lists
+where one contains the other are treated as differing scope, not conflict:
+Wikipedia lists the official standard and worldstandards what a traveller may
+actually meet.
 
 The citogenesis argument is untouched by this. It was an argument against
 Wikipedia appearing to be a *second* source; a `medium` grade never claims a
