@@ -5,10 +5,15 @@ compatibility by country — the dataset behind [plugverdict.com](https://plugve
 
 Licensed **CC BY 4.0**. Use it, republish it, build on it; please attribute.
 
-> **Status: in progress.** The source registry is being built now. No fact
-> tables are published yet. This README describes what is coming and how
-> the data is graded, so that anyone considering using it can judge it
-> before it lands. Watch or star the repo if you want the first release.
+> **Status: in progress. No fact tables are published yet.**
+>
+> This repository will not publish a copy of the Wikipedia mains-electricity
+> table. That table is public, well maintained, and nobody needs it
+> republished. What is intended here is the material that does not exist as
+> structured open data: plug-into-socket compatibility **including whether
+> earth survives**, and device-class voltage tolerance and load type. Country
+> supply data will accompany those as context, graded and sourced, not as the
+> product.
 
 ## What this is
 
@@ -50,18 +55,37 @@ Grades are derived from the evidence, not asserted:
 
 | Grade | Meaning |
 |---|---|
-| `high` | One first-party source (national standards body, regulator or utility), Wikipedia does not disagree, and the country has no internal variation |
-| `medium` | Only a secondary source (a government travel advisory); or Wikipedia-only where no first-party source is accessible; or minor disagreement between sources |
+| `high` | One first-party source (national standards body, regulator or utility), Wikipedia does not disagree, the country has no internal variation, and a person has not flagged it |
+| `medium` | Wikipedia-only; or only a secondary source such as a government travel advisory; or minor disagreement between sources. **Most rows are here, and each carries a review flag until a person checks it** |
 | `low` | Unresolved conflict between sources |
 | `unverified` | No source attached yet |
 
 Two notes on method, since they affect how much weight the grades deserve:
 
-**Wikipedia is used as a veto, never as support.** It is probably the best
-single source in this domain, and it is also upstream of nearly every other
-site in it. If it counted toward corroboration, a page that copied
-Wikipedia plus Wikipedia itself would look like two independent sources.
-So agreement never raises a grade, and disagreement always blocks one.
+**Wikipedia can support `medium`, and can veto `high`.** This changed on
+2026-08-29 and the reason is worth stating plainly, because the earlier rule
+was stricter.
+
+Originally Wikipedia was veto-only: able to block a `high` grade, never to
+support one. That is the right rule if national authorities publish the
+facts. A verification pilot found they largely do not — a systematic sample
+of 20 countries yielded a usable first-party quote for **two**. Standards
+bodies sell the documents containing the number; utilities keep it off the
+web. Veto-only would therefore have left roughly nine countries in ten
+permanently `unverified`, and an empty dataset is not a rigorous one.
+
+So Wikipedia now sets a floor of `medium` where nothing better exists. What
+did **not** change:
+
+- It still cannot support `high`. That still needs a first-party source.
+- It still vetoes: disagreement drops a row to `low`, whatever else agrees.
+- A Wikipedia-only row stays in the review queue until a person signs it off.
+- Agreement is never counted as corroboration. `medium` claims one source,
+  named — which is exactly what it is.
+
+The citogenesis argument is untouched by this. It was an argument against
+Wikipedia appearing to be a *second* source; a `medium` grade never claims a
+second source.
 
 **Travel blogs, adapter retailers and aggregator sites are excluded
 entirely.** They copy each other. Three of them agreeing is one source
