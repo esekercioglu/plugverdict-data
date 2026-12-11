@@ -1,0 +1,9 @@
+region_id,country_code,name,certainty,aliases,supply_voltages,frequency_hz,socket_types,notes
+jp-east,JP,Eastern Japan,definite,Tokyo;Yokohama;Sapporo;Sendai;Niigata;Narita,100,50,A;B,"50 Hz grid north and east of the Fuji River (TEPCO, Tohoku and Hokkaido utilities)"
+jp-west,JP,Western Japan,definite,Osaka;Kyoto;Kobe;Nagoya;Hiroshima;Fukuoka;Okinawa,100,60,A;B,"60 Hz grid west of the Fuji River (Kansai, Chubu, Chugoku, Kyushu and Okinawa utilities)"
+br-127,BR,127 V states and capitals,predominant,Sao Paulo;Rio de Janeiro;Belo Horizonte;Salvador;Curitiba;Belem;Manaus,127,60,C;N,"Standard outlets are predominantly 127 V, though dedicated 220 V outlets appear in hotels and for high-draw appliances"
+br-220,BR,220 V states and Federal District,definite,Brasilia;Recife;Fortaleza;Florianopolis;Goiania;Natal;Maceio,220,60,C;N,"Wall sockets supply 220 V across the Federal District, Northeast and South — single-voltage 120 V appliances will burn out"
+pf-society,PF,Tahiti and Society Islands,predominant,Papeete;Moorea;Bora Bora,220,60,C;E,60 Hz grid on Tahiti and main resort islands; older hotels and overwater bungalows occasionally retain dual-standard outlets
+pf-marquesas,PF,Marquesas and outer archipelagos,predominant,Nuku Hiva;Hiva Oa,220,50,C;E,Outer-island diesel-solar microgrids typically operate at 220 V and 50 Hz
+bq-bonaire,BQ,Bonaire,predominant,Kralendijk,127,50,A;B;C,"127 V at 50 Hz in most residences, while many dive resorts and European-built apartments also wire 220 V Type C and F sockets"
+bq-saba-statia,BQ,Saba and Sint Eustatius,definite,The Bottom;Oranjestad,110,60,A;B,110–120 V at 60 Hz on North American Type A and B outlets

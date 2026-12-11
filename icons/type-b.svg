@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" class="plug-icon" aria-label="Type B plug">
+  <style>
+    :root{--sunk:#F1F1EE;--rule:#E1E2DE;--ink:#15181A;--card:#FFFFFF;--ink-faint:#7B8288}
+    @media (prefers-color-scheme:dark){
+      :root{--sunk:#23282B;--rule:#2C3235;--ink:#E8EAEA;--card:#1B1F22;--ink-faint:#7B8288}
+    }
+  </style>
+  <rect x="15" y="15" width="90" height="90" rx="18" fill="var(--sunk, #F1F1EE)" stroke="var(--rule, #D1D5DB)" stroke-width="3"/>
+  <rect x="42" y="34" width="6.5" height="25" rx="2" fill="var(--ink, #15181A)"/>
+  <circle cx="45.25" cy="51" r="1.8" fill="var(--card, #FFFFFF)"/>
+  <rect x="71.5" y="34" width="6.5" height="25" rx="2" fill="var(--ink, #15181A)"/>
+  <circle cx="74.75" cy="51" r="1.8" fill="var(--card, #FFFFFF)"/>
+  <path d="M 55,68 A 5,5 0 0,1 65,68 L 65,74 A 1,1 0 0,1 64,75 L 56,75 A 1,1 0 0,1 55,74 Z" fill="var(--ink, #15181A)"/>
+</svg>

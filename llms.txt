@@ -1,0 +1,69 @@
+# PlugVerdict
+
+> Open CC BY 4.0 world electrical plug, mains voltage, frequency, socket compatibility, earthing-loss, and travel appliance dataset covering 243 ISO 3166-1 territories, 15 IEC plug types (A–O), 225 plug-into-socket pairs (28 mating, 13 dropping protective earth), 28 device classes, 8 regional grid overrides across 4 countries, and 15 uniform SVG plug icons.
+
+All JSON, CSV, and SVG endpoints below are served statically with `Access-Control-Allow-Origin: *` (CORS enabled), zero authentication, and no rate limits.
+
+## Zero-Auth CORS Endpoints (CC BY 4.0)
+
+- [countries.json](https://plugverdict.com/exports/countries.json): ISO-2 keyed country lookup (`countries["JP"]`) with typed integer arrays (`supply_voltages`, `frequency_hz`), string arrays (`socket_types_current`, `socket_types_legacy`), embedded `regions`, verification `status`, `caveats_url`, and canonical `page_url`.
+- [dataset.json](https://plugverdict.com/exports/dataset.json): Complete 5-table typed JSON bundle (`_meta`, `countries`, `plug_types`, `compatibility`, `device_classes`, `regions`).
+- [plugverdict-dataset.zip](https://plugverdict.com/exports/plugverdict-dataset.zip): Complete ZIP archive containing all 5 CSVs, both JSON exports, and `README.md`.
+- [countries.csv](https://plugverdict.com/exports/countries.csv): 243 countries & territories (`country_code`, `name`, `supply_voltages`, `frequency_hz`, `socket_types_current`, `socket_types_legacy`, `variation_type`, `status`, `human_verified`, `caveats_url`, `notes`, `page_url`).
+- [plug_types.csv](https://plugverdict.com/exports/plug_types.csv): 15 IEC plug types A–O (`plug_type`, `name`, `earthed`, `pins`, `notes`, `page_url`, `icon_svg_url`).
+- [compatibility.csv](https://plugverdict.com/exports/compatibility.csv): Full 15 × 15 plug-to-socket compatibility and earth-preservation matrix (`plug_type`, `socket_type`, `fits`, `earth_preserved`, `notes`).
+- [device_classes.csv](https://plugverdict.com/exports/device_classes.csv): 28 travel appliance classes (`class_id`, `name`, `voltage_tolerance`, `load_type`, `wattage_min`, `wattage_max`, `frequency_sensitive`, `requires_earth`, `medical`, `notes`).
+- [regions.csv](https://plugverdict.com/exports/regions.csv): 8 regional overrides (`region_id`, `country_code`, `name`, `certainty`, `aliases`, `supply_voltages`, `frequency_hz`, `socket_types`, `notes`).
+- [data.json](https://plugverdict.com/data.json): Compact frontend payload powering the client-side rule engine.
+
+## Free SVG Plug Icons (CC BY 4.0)
+
+- [plugverdict-plug-icons-svg.zip](https://plugverdict.com/exports/plugverdict-plug-icons-svg.zip): ZIP archive of all 15 uniform, centered SVG schematics (`type-a.svg` through `type-o.svg`) with `prefers-color-scheme` light/dark support.
+- Direct hotlinkable CORS-enabled SVG URLs: `https://plugverdict.com/plugs/type-a.svg` through `https://plugverdict.com/plugs/type-o.svg` (lowercase letter `a`–`o`).
+
+## Verification Grades & Accuracy Notes
+
+- Country row status counts: verified: 1, concordant: 149, partial: 59, conflict: 16, single_source: 15, unknown: 3.
+- Unverified or conflicting rows are published honestly with their reference difference rather than silently flattened. See [the caveats ledger](https://plugverdict.com/caveats/) or each country's `caveats_url`.
+- Physical fit does not guarantee safe voltage or protective earth: 13 mating plug/socket combinations drop the earth connection (`fits: true`, `earth_preserved: false` in `compatibility.csv` / `dataset.json`).
+
+## Deep-Link URL Templates
+
+- Country guide page: `{page_url}` from `countries.json` / `countries.csv` (e.g., `https://plugverdict.com/japan/`, `https://plugverdict.com/south-korea/`).
+- Plug standard reference page: `https://plugverdict.com/plug-type-{letter}/` (lowercase `a`–`o`, e.g., `https://plugverdict.com/plug-type-g/`).
+- Interactive device & corridor verdict: `https://plugverdict.com/?from={ORIGIN_ISO2}&to={DEST_ISO2}` (e.g., `https://plugverdict.com/?from=US&to=JP`).
+- Embeddable world map iframe: `https://plugverdict.com/map/embed/?from={ORIGIN_ISO2}`.
+
+## Quickstart
+
+JavaScript (browser or Node 18+):
+
+```js
+const res = await fetch("https://plugverdict.com/exports/countries.json");
+const { countries } = await res.json();
+const jp = countries["JP"]; // { supply_voltages: [100], frequency_hz: [50, 60], socket_types_current: ["A", "B"], regions: [...] }
+```
+
+Python (stdlib):
+
+```python
+import json, urllib.request
+data = json.load(urllib.request.urlopen("https://plugverdict.com/exports/countries.json"))
+jp = data["countries"]["JP"]
+```
+
+## Attribution (CC BY 4.0)
+
+When reusing the data or SVG icons, include a link to PlugVerdict under CC BY 4.0:
+
+- HTML (dataset): `Electrical plug and voltage data from <a href="https://plugverdict.com/data/">PlugVerdict</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).`
+- HTML (per country using `page_url`): `Electrical plug and voltage data for {name} from <a href="{page_url}">PlugVerdict</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).`
+- Markdown: `Electrical plug and voltage data from [PlugVerdict](https://plugverdict.com/data/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).`
+
+## Core Reference Pages
+
+- [Interactive Plug & Voltage Checker](https://plugverdict.com/)
+- [Dataset Overview & Downloads](https://plugverdict.com/data/)
+- [Visual Socket Identifier](https://plugverdict.com/identify/)
+- [World Plug & Voltage Map](https://plugverdict.com/map/)
+- [Verification Caveats Ledger](https://plugverdict.com/caveats/)

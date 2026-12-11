@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 120 120" width="120" height="120" class="plug-icon" aria-label="Type H plug">
+  <style>
+    :root{--sunk:#F1F1EE;--rule:#E1E2DE;--ink:#15181A;--card:#FFFFFF;--ink-faint:#7B8288}
+    @media (prefers-color-scheme:dark){
+      :root{--sunk:#23282B;--rule:#2C3235;--ink:#E8EAEA;--card:#1B1F22;--ink-faint:#7B8288}
+    }
+  </style>
+  <circle cx="60" cy="52" r="40" fill="var(--sunk, #F1F1EE)" stroke="var(--rule, #D1D5DB)" stroke-width="3"/>
+  <circle cx="41" cy="38" r="6.5" fill="var(--ink, #15181A)"/>
+  <circle cx="79" cy="38" r="6.5" fill="var(--ink, #15181A)"/>
+  <circle cx="60" cy="68" r="6.5" fill="var(--ink, #15181A)"/>
+</svg>

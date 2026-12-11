@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "PlugVerdict World Plugs, Mains Voltage & Socket Compatibility Dataset"
+message: "If you use this dataset or SVG icon pack, please cite it using the metadata below."
+type: dataset
+authors:
+  - name: "PlugVerdict"
+    website: "https://plugverdict.com/"
+    email: "info@plugverdict.com"
+url: "https://plugverdict.com/data/"
+repository-code: "https://github.com/esekercioglu/plugverdict-data"
+license: "CC-BY-4.0"
+license-url: "https://creativecommons.org/licenses/by/4.0/"
+date-released: "2026-12-11"
+keywords:
+  - electrical-plugs
+  - mains-voltage
+  - socket-types
+  - iec-60083
+  - travel-data
+  - open-data
+  - svg-icons

@@ -1,123 +1,179 @@
-# plugverdict-data
+# PlugVerdict — World Plugs, Mains Voltage & Socket Compatibility Dataset
 
-Open data on mains electricity supply, socket standards and plug
-compatibility by country — the dataset behind [plugverdict.com](https://plugverdict.com).
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-Licensed **CC BY 4.0**. Use it, republish it, build on it; please attribute.
+Clean, normalized **CC BY 4.0** open dataset and uniform SVG icon set covering:
 
-> **Status: in progress. No fact tables are published yet.**
->
-> **This repository publishes only rows a person has verified against a
-> source.** The website is less strict — it also publishes rows where two
-> general references agree, labelled as such. That distinction is deliberate:
-> a travel site saying "two references agree" is useful and honest; an open
-> dataset asserting the same thing as fact is not.
->
-> This repository will not publish a copy of the Wikipedia mains-electricity
-> table. That table is public, well maintained, and nobody needs it
-> republished. What is intended here is the material that does not exist as
-> structured open data: plug-into-socket compatibility **including whether
-> earth survives**, and device-class voltage tolerance and load type. Country
-> supply data will accompany those as context, graded and sourced, not as the
-> product.
+- **243 ISO 3166-1 countries & territories** (nominal voltage, mains frequency, current & legacy IEC sockets, regional overrides, and canonical `page_url`)
+- **15 IEC lettered plug types (`A`–`O`)** with pin counts, earthing metadata, and **15 uniform light/dark-adaptive SVG icons**
+- **225 plug-into-socket physical mating pairs** (28 fit; **13 fit while silently dropping protective earth**)
+- **28 travel appliance classes** (dual vs. single voltage, load type, wattage range, frequency sensitivity, earthing & medical flags)
+- **8 sub-national regional grid overrides** across 4 split-grid countries (`JP`, `BR`, etc.)
 
-## What this is
+---
 
-Most published plug-and-voltage data is a flat country lookup, copied from
-site to site, with no indication of where any given value came from or how
-confident anyone is in it. This dataset differs in three ways:
+## Zero-Auth CORS JSON & CSV Endpoints
 
-1. **Every fact carries its sources**, including the extracted quote or
-   table cell the claim rests on, where in the document it was found, and
-   the date it was retrieved.
-2. **Confidence is derived, never hand-typed** — it follows mechanically
-   from what kind of source was found and whether sources agree. See below.
-3. **Variation is modelled, not flattened.** Countries differ in *how*
-   they vary — clean regional boundaries, mixed standards with no
-   geographic pattern, or an active transition correlating with building
-   age. These need different advice, so they are stored as different things.
+No API key, no rate limits, and `Access-Control-Allow-Origin: *` enabled on all static endpoints at `https://plugverdict.com`:
 
-## Planned contents
+| Asset | Format | What it contains | Live CORS URL |
+|---|---|---|---|
+| `data/countries.json` | JSON | ISO-2 keyed lookup (`countries["JP"]`) with typed arrays, embedded `regions`, and `page_url`. | https://plugverdict.com/exports/countries.json |
+| `data/dataset.json` | JSON | Complete 5-table typed JSON bundle (`countries`, `plug_types`, `compatibility`, `device_classes`, `regions`). | https://plugverdict.com/exports/dataset.json |
+| `data/countries.csv` | CSV | 243 territories with `status`, `caveats_url`, and `page_url`. | https://plugverdict.com/exports/countries.csv |
+| `data/plug_types.csv` | CSV | 15 IEC plug types with `page_url` and `icon_svg_url`. | https://plugverdict.com/exports/plug_types.csv |
+| `data/compatibility.csv` | CSV | Full 15 × 15 plug-to-socket mating & protective-earth matrix. | https://plugverdict.com/exports/compatibility.csv |
+| `data/device_classes.csv` | CSV | 28 travel appliance classes. | https://plugverdict.com/exports/device_classes.csv |
+| `data/regions.csv` | CSV | 8 sub-national grid overrides. | https://plugverdict.com/exports/regions.csv |
+| `icons/type-{a..o}.svg` | SVG | 15 uniform IEC plug schematics (`prefers-color-scheme` light/dark adaptive). | https://plugverdict.com/exports/plugverdict-plug-icons-svg.zip |
+| `llms.txt` | Markdown | Machine-readable endpoint, schema, and URL-template guide for AI coding agents. | https://plugverdict.com/llms.txt |
 
-| File | Contents |
-|---|---|
-| `countries.csv` | Supply voltage(s), frequency, current and legacy socket types, variation type, sources, confidence |
-| `regions.csv` | Child rows where variation is geographic, with search aliases |
-| `plug_types.csv` | The IEC letter types, earthed or not |
-| `compatibility.csv` | Which plug physically inserts into which socket — **and whether earth is preserved** |
-| `device_classes.csv` | Device categories with voltage tolerance, load type and typical wattage band |
-| `schema.json` | Field definitions, types and permitted values |
-| `CHANGELOG.md` | Every released change |
+---
 
-Each table ships as both CSV and JSON.
+## Quickstart
 
-The compatibility table is the one worth highlighting. A Type C plug fits a
-Type F socket but drops the earth connection — a distinct verdict, not a
-footnote, and almost nobody publishes it.
+### JavaScript (browser or Node 18+)
 
-## How confidence is graded
+```js
+const res = await fetch("https://plugverdict.com/exports/countries.json");
+const { countries } = await res.json();
 
-Grades are derived from the evidence, not asserted:
+const jp = countries["JP"];
+console.log(jp.supply_voltages, jp.frequency_hz, jp.socket_types_current);
+// Deep-link travelers to full device verdicts:
+// https://plugverdict.com/?from=US&to=JP
+```
 
-| Grade | Meaning |
-|---|---|
-| `verified` | A person checked this row against a source and signed it off |
-| `concordant` | Two general references agree. Not independently confirmed |
-| `single_source` | Only one reference carries it |
-| `conflict` | The references disagree — unsettled |
-| `unknown` | Neither reference has it |
+### Python (stdlib)
 
-Two notes on method, since they affect how much weight the grades deserve:
+```python
+import json, urllib.request
 
-**Two general references, compared.** Every country row records what
-Wikipedia and worldstandards.eu each say. Where they agree the row is
-`concordant`; where they disagree it is `conflict` and goes to a person.
+data = json.load(urllib.request.urlopen("https://plugverdict.com/exports/countries.json"))
+jp = data["countries"]["JP"]
+print(jp["name"], jp["supply_voltages"], jp["frequency_hz"], jp["regions"])
+```
 
-They are not fully independent — Wikipedia's article cites worldstandards
-thirteen times — so agreement here is described as **concordance, never
-corroboration**. Two sources that sometimes copy each other agreeing is a
-weaker claim than two that never do, and the vocabulary says so.
+### Python (pandas)
 
-Voltages are compared within IEC's ±10% band, because 220 V and 230 V are one
-nominal supply described two ways rather than a disagreement. Socket lists
-where one contains the other are treated as differing scope, not conflict:
-Wikipedia lists the official standard and worldstandards what a traveller may
-actually meet.
+```python
+import pandas as pd
 
-The citogenesis argument is untouched by this. It was an argument against
-Wikipedia appearing to be a *second* source; a `medium` grade never claims a
-second source.
+countries = pd.read_csv("https://plugverdict.com/exports/countries.csv", keep_default_na=False)
+compat = pd.read_csv("https://plugverdict.com/exports/compatibility.csv", keep_default_na=False)
+```
 
-**Travel blogs, adapter retailers and aggregator sites are excluded
-entirely.** They copy each other. Three of them agreeing is one source
-repeated three times.
+---
 
-Where sources genuinely conflict, both values are published with their
-sources. Conflicts are surfaced, not silently reconciled.
+## Sample Country Rows
 
-## Reporting a correction
+| ISO-2 | Country | Voltage | Frequency | Current sockets | Regional split | Grade |
+|---|---|---:|---:|---|---|---|
+| `US` | [United States](https://plugverdict.com/united-states/) | 120 V | 60 Hz | A, B | uniform | `concordant` |
+| `JP` | [Japan](https://plugverdict.com/japan/) | 100 V | 50 Hz, 60 Hz | A, B | 2 regions | `concordant` |
+| `GB` | [United Kingdom](https://plugverdict.com/united-kingdom/) | 230 V | 50 Hz | G | uniform | `verified` |
+| `FR` | [France](https://plugverdict.com/france/) | 230 V | 50 Hz | C, E | uniform | `concordant` |
+| `BR` | [Brazil](https://plugverdict.com/brazil/) | 127 V | 60 Hz | C, N | 2 regions | `conflict` |
+| `KR` | [South Korea](https://plugverdict.com/south-korea/) | 220 V | 60 Hz | C, F | uniform | `concordant` |
 
-**If you live somewhere and the data is wrong about it, please open an
-issue.** This is the most valuable input the project receives.
+---
 
-Standards documents are good on head facts and weak exactly where this data
-needs to be strong: whether legacy sockets are still common, how mixed the
-mixed countries really are, whether a transition has actually finished.
-Those are lived-reality questions, and residents are the only real source
-for them.
+## Why Socket Compatibility ≠ Safe Earthing
 
-Two things make a report immediately usable:
+A plug physically entering a wall socket does **not** mean protective earth survives. Across the 28 mating pairs in `data/compatibility.csv`, **13 combinations fit while disconnecting earth**:
 
-- **Say what you are basing it on** — your own home or workplace, trade
-  experience, a local regulation, a photo. All are welcome, and they are
-  weighted differently, so it helps to know which.
-- **Say roughly when.** A description of the wiring in 2015 may describe a
-  transition since completed.
+| Arriving plug | Wall socket | Outcome | Notes |
+|---|---|---|---|
+| Type A | Type B | Fits, **earth lost** | A Type A plug has no earth pin at all, so nothing gets earthed in a Type B socket. Only matters if the thing you are plugging in needs one |
+| Type C | Type E | Fits, **earth lost** | A Type C plug has no earth pin at all, so nothing gets earthed in a Type E socket. Only matters if the thing you are plugging in needs one |
+| Type C | Type F | Fits, **earth lost** | A Type C plug has no earth pin at all, so nothing gets earthed in a Type F socket. Only matters if the thing you are plugging in needs one |
+| Type C | Type H | Fits, **earth lost** | A Type C plug has no earth pin at all, so nothing gets earthed in a Type H socket. Only matters if the thing you are plugging in needs one |
+| Type C | Type J | Fits, **earth lost** | A Type C plug has no earth pin at all, so nothing gets earthed in a Type J socket. Only matters if the thing you are plugging in needs one |
+| Type C | Type K | Fits, **earth lost** | A Type C plug has no earth pin at all, so nothing gets earthed in a Type K socket. Only matters if the thing you are plugging in needs one |
+| Type C | Type L | Fits, **earth lost** | A Type C plug has no earth pin at all, so nothing gets earthed in a Type L socket. Only matters if the thing you are plugging in needs one |
+| Type C | Type N | Fits, **earth lost** | A Type C plug has no earth pin at all, so nothing gets earthed in a Type N socket. Only matters if the thing you are plugging in needs one |
+| Type C | Type O | Fits, **earth lost** | A Type C plug has no earth pin at all, so nothing gets earthed in a Type O socket. Only matters if the thing you are plugging in needs one |
+| Type E | Type F | Fits, **earth lost** | A Type E plug expects an earth pin sticking out of the socket. A Type F socket hasn't got one, so it goes in and earths nothing. That mismatch is the whole reason the hybrid CEE 7/7 plug exists |
+| Type F | Type E | Fits, **earth lost** | A Type F plug takes its earth from clips on the side. A Type E socket earths through a pin instead, so nothing meets. That mismatch is the whole reason the hybrid CEE 7/7 plug exists |
+| Type K | Type E | Fits, **earth lost** | The Danish earth pin has nothing to touch in a French socket |
+| Type K | Type F | Fits, **earth lost** | The Danish earth pin has nothing to touch in a Schuko socket |
 
-Reports from residents inform exception notes and variation judgements.
-They do not silently overwrite a sourced standards fact — where they
-conflict, both get recorded and a human looks at it.
+---
 
-## Citing
+## Free SVG Plug Icons (`icons/`, CC BY 4.0)
 
-> plugverdict-data, retrieved YYYY-MM-DD, https://github.com/esekercioglu/plugverdict-data — CC BY 4.0
+All 15 standardized IEC plug schematics live in [`icons/`](icons/) and are hotlinkable via CORS at `https://plugverdict.com/plugs/type-{a..o}.svg`. Every SVG embeds a `@media (prefers-color-scheme: dark)` stylesheet so it renders cleanly on both light and dark UIs.
+
+| Icon | Standard page | Name | Earthed | Pins | File |
+|---|---|---|---:|---:|---|
+| <img src="icons/type-a.svg" width="28" height="28" alt="Type A"> | [Type A](https://plugverdict.com/plug-type-a/) | Type A (NEMA 1-15, ungrounded) | No | 2 | `icons/type-a.svg` |
+| <img src="icons/type-b.svg" width="28" height="28" alt="Type B"> | [Type B](https://plugverdict.com/plug-type-b/) | Type B (NEMA 5-15, grounded) | Yes | 3 | `icons/type-b.svg` |
+| <img src="icons/type-c.svg" width="28" height="28" alt="Type C"> | [Type C](https://plugverdict.com/plug-type-c/) | Type C (CEE 7/16 Europlug) | No | 2 | `icons/type-c.svg` |
+| <img src="icons/type-d.svg" width="28" height="28" alt="Type D"> | [Type D](https://plugverdict.com/plug-type-d/) | Type D (BS 546, 5 A) | Yes | 3 | `icons/type-d.svg` |
+| <img src="icons/type-e.svg" width="28" height="28" alt="Type E"> | [Type E](https://plugverdict.com/plug-type-e/) | Type E (CEE 7/5, French) | Yes | 2 | `icons/type-e.svg` |
+| <img src="icons/type-f.svg" width="28" height="28" alt="Type F"> | [Type F](https://plugverdict.com/plug-type-f/) | Type F (CEE 7/4, Schuko) | Yes | 2 | `icons/type-f.svg` |
+| <img src="icons/type-g.svg" width="28" height="28" alt="Type G"> | [Type G](https://plugverdict.com/plug-type-g/) | Type G (BS 1363) | Yes | 3 | `icons/type-g.svg` |
+| <img src="icons/type-h.svg" width="28" height="28" alt="Type H"> | [Type H](https://plugverdict.com/plug-type-h/) | Type H (SI 32, Israel) | Yes | 3 | `icons/type-h.svg` |
+| <img src="icons/type-i.svg" width="28" height="28" alt="Type I"> | [Type I](https://plugverdict.com/plug-type-i/) | Type I (AS/NZS 3112) | Yes | 3 | `icons/type-i.svg` |
+| <img src="icons/type-j.svg" width="28" height="28" alt="Type J"> | [Type J](https://plugverdict.com/plug-type-j/) | Type J (SEV 1011, Swiss) | Yes | 3 | `icons/type-j.svg` |
+| <img src="icons/type-k.svg" width="28" height="28" alt="Type K"> | [Type K](https://plugverdict.com/plug-type-k/) | Type K (Afsnit 107-2-D1, Danish) | Yes | 3 | `icons/type-k.svg` |
+| <img src="icons/type-l.svg" width="28" height="28" alt="Type L"> | [Type L](https://plugverdict.com/plug-type-l/) | Type L (CEI 23-50, Italian) | Yes | 3 | `icons/type-l.svg` |
+| <img src="icons/type-m.svg" width="28" height="28" alt="Type M"> | [Type M](https://plugverdict.com/plug-type-m/) | Type M (BS 546, 15 A) | Yes | 3 | `icons/type-m.svg` |
+| <img src="icons/type-n.svg" width="28" height="28" alt="Type N"> | [Type N](https://plugverdict.com/plug-type-n/) | Type N (NBR 14136, Brazilian) | Yes | 3 | `icons/type-n.svg` |
+| <img src="icons/type-o.svg" width="28" height="28" alt="Type O"> | [Type O](https://plugverdict.com/plug-type-o/) | Type O (TIS 166-2549, Thai) | Yes | 3 | `icons/type-o.svg` |
+
+---
+
+## Honest Verification Grades (`status`)
+
+Rather than silently flattening disagreements between references, every country row carries an explicit derived `status` grade and a `caveats_url` pointing to side-by-side comparisons on [`https://plugverdict.com/caveats/`](https://plugverdict.com/caveats/):
+
+| `status` | Countries | Meaning |
+|---|---:|---|
+| `verified` | 1 | Checked against a primary authority source and signed off |
+| `concordant` | 149 | Wikipedia and worldstandards.eu agree |
+| `partial` | 59 | Both references agree on voltage/frequency; socket lists overlap with differing scope |
+| `conflict` | 16 | The two general references disagree — published side by side on `/caveats/` |
+| `single_source` | 15 | Covered by one general reference only |
+| `unknown` | 3 | Seeded from administering power grid standard; awaiting confirmation |
+
+---
+
+## Deep-Linking & Embeddable Map Widget
+
+- **Country guide page:** Every row includes its canonical `page_url` (e.g. `https://plugverdict.com/japan/`).
+- **Plug standard page:** `https://plugverdict.com/plug-type-{a..o}/` (e.g. `https://plugverdict.com/plug-type-g/`).
+- **Pre-filled verdict tool:** `https://plugverdict.com/?from={ORIGIN_ISO2}&to={DEST_ISO2}` (e.g. `https://plugverdict.com/?from=US&to=JP`).
+- **Embeddable world map iframe:** `https://plugverdict.com/map/embed/?from={ORIGIN_ISO2}`.
+
+---
+
+## Attribution (CC BY 4.0)
+
+This dataset and SVG icon pack are licensed under **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**.
+When reusing or republishing these files, please include an attribution link back to PlugVerdict:
+
+**Dataset-level HTML:**
+
+```html
+Electrical plug and voltage data from <a href="https://plugverdict.com/data/">PlugVerdict</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+```
+
+**Per-country deep link HTML (using each row's `page_url`):**
+
+```html
+Electrical plug and voltage data for Japan from <a href="https://plugverdict.com/japan/">PlugVerdict</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+```
+
+**Markdown:**
+
+```markdown
+Electrical plug and voltage data from [PlugVerdict](https://plugverdict.com/data/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+```
+
+---
+
+## Field Corrections & Feedback
+
+Notice a regional wiring quirk, legacy socket in active use, or discrepancy in one of the unverified rows?
+Open an issue in this repository with a local utility, regulator, or standards citation (or email `info@plugverdict.com`).

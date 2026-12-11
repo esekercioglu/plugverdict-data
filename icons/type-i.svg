@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" class="plug-icon" aria-label="Type I plug">
+  <style>
+    :root{--sunk:#F1F1EE;--rule:#E1E2DE;--ink:#15181A;--card:#FFFFFF;--ink-faint:#7B8288}
+    @media (prefers-color-scheme:dark){
+      :root{--sunk:#23282B;--rule:#2C3235;--ink:#E8EAEA;--card:#1B1F22;--ink-faint:#7B8288}
+    }
+  </style>
+  <rect x="15" y="15" width="90" height="90" rx="18" fill="var(--sunk, #F1F1EE)" stroke="var(--rule, #D1D5DB)" stroke-width="3"/>
+  <rect x="36" y="32" width="6.5" height="22" rx="2" transform="rotate(30 39 43)" fill="var(--ink, #15181A)"/>
+  <rect x="77.5" y="32" width="6.5" height="22" rx="2" transform="rotate(-30 81 43)" fill="var(--ink, #15181A)"/>
+  <rect x="56.75" y="58" width="6.5" height="20" rx="2" fill="var(--ink, #15181A)"/>
+</svg>

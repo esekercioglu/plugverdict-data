@@ -1,0 +1,29 @@
+class_id,name,voltage_tolerance,load_type,wattage_min,wattage_max,frequency_sensitive,requires_earth,medical,notes
+phone_charger,Phone charger,dual,electronic_psu,5,45,FALSE,FALSE,FALSE,
+laptop_charger,Laptop charger,dual,electronic_psu,45,140,FALSE,FALSE,FALSE,Power bricks are universally 100–240 V; using a grounded 3-pin cord instead of a 2-pin duckhead stops wall-socket sag and metal-case tingling
+tablet_charger,Tablet charger,dual,electronic_psu,10,45,FALSE,FALSE,FALSE,
+camera_charger,Camera battery charger,dual,electronic_psu,5,30,FALSE,FALSE,FALSE,
+power_bank,Power bank charger,dual,electronic_psu,10,65,FALSE,FALSE,FALSE,
+e_reader_charger,E-reader charger,dual,electronic_psu,5,10,FALSE,FALSE,FALSE,
+headphone_charger,Headphones or earbuds charger,dual,electronic_psu,2,10,FALSE,FALSE,FALSE,
+wifi_router,Travel router or hotspot,dual,electronic_psu,5,20,FALSE,FALSE,FALSE,
+drone_charger,Drone battery charger,dual,electronic_psu,50,100,FALSE,FALSE,FALSE,
+electric_toothbrush,Electric toothbrush charger,dual,electronic_psu,1,5,FALSE,FALSE,FALSE,"Most Sonicare and USB bases accept 100–240 V, whereas standard North American Oral-B Type 3757 inductive chargers are 110–130 V only and burn out on 230 V"
+electric_shaver,Electric shaver,dual,motor_driven,5,15,FALSE,FALSE,FALSE,"Usually dual-voltage, but check the housing; older mains-driven models are not"
+hair_clippers,Hair clippers,dual,motor_driven,5,15,FALSE,FALSE,FALSE,
+cpap,CPAP machine,dual,motor_driven,30,90,FALSE,FALSE,TRUE,Medical. Verify against the specific unit rather than the class
+breast_pump,Electric breast pump,dual,motor_driven,10,30,FALSE,FALSE,FALSE,
+nebuliser,Medical nebuliser,dual,motor_driven,40,100,FALSE,FALSE,TRUE,Medical. Verify against the specific unit
+games_console,Games console,single,electronic_psu,100,200,FALSE,FALSE,FALSE,Many consoles are locked to a single voltage despite a switch-mode supply
+desktop_computer,Desktop computer,single,electronic_psu,200,600,FALSE,TRUE,FALSE,"Many desktop supplies have a manual 115/230 V selector. If yours does, it is effectively dual-voltage once set"
+hair_dryer,Hair dryer,single,resistive_heating,1200,2000,FALSE,FALSE,FALSE,The classic failure. No travel converter carries this load. Dual-voltage travel hair dryers exist and are the right answer
+hair_straightener,Hair straightener,single,resistive_heating,30,250,FALSE,FALSE,FALSE,Dual-voltage versions are common; check the plate markings
+curling_iron,Curling iron or tong,single,resistive_heating,25,200,FALSE,FALSE,FALSE,Dual-voltage versions are common
+travel_kettle,Travel kettle,single,resistive_heating,600,1000,FALSE,TRUE,FALSE,Dual-voltage travel kettles exist and are the right answer
+travel_iron,Travel iron,single,resistive_heating,400,1000,FALSE,TRUE,FALSE,
+steam_iron,Full-size steam iron,single,resistive_heating,1000,2400,FALSE,TRUE,FALSE,Too heavy a load for any travel converter
+clothes_steamer,Handheld clothes steamer,single,resistive_heating,800,1600,FALSE,TRUE,FALSE,
+electric_blanket,Electric blanket,single,resistive_heating,60,200,FALSE,FALSE,FALSE,
+bottle_warmer,Baby bottle warmer,single,resistive_heating,100,500,FALSE,TRUE,FALSE,
+portable_fan,Portable fan,single,motor_driven,20,60,TRUE,FALSE,FALSE,Runs slower on 50 Hz than 60 Hz
+travel_clock,Mains travel clock,single,motor_driven,1,5,TRUE,FALSE,FALSE,Mains-synchronised clocks gain or lose time on the wrong frequency
