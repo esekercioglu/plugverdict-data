@@ -6,6 +6,7 @@
     "dataset_json_url": "https://plugverdict.com/exports/dataset.json",
     "zip_url": "https://plugverdict.com/exports/plugverdict-dataset.zip",
     "icons_zip_url": "https://plugverdict.com/exports/plugverdict-plug-icons-svg.zip",
+    "renders_3d_zip_url": "https://plugverdict.com/exports/plugverdict-plug-renders-3d.zip",
     "caveats_url": "https://plugverdict.com/caveats/",
     "llms_txt_url": "https://plugverdict.com/llms.txt",
     "tool_url_template": "https://plugverdict.com/?from={origin}&to={destination}",

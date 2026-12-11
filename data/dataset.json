@@ -6,6 +6,7 @@
     "dataset_json_url": "https://plugverdict.com/exports/dataset.json",
     "zip_url": "https://plugverdict.com/exports/plugverdict-dataset.zip",
     "icons_zip_url": "https://plugverdict.com/exports/plugverdict-plug-icons-svg.zip",
+    "renders_3d_zip_url": "https://plugverdict.com/exports/plugverdict-plug-renders-3d.zip",
     "caveats_url": "https://plugverdict.com/caveats/",
     "llms_txt_url": "https://plugverdict.com/llms.txt",
     "tool_url_template": "https://plugverdict.com/?from={origin}&to={destination}",
@@ -5670,6 +5671,7 @@
       "pins": 2,
       "page_url": "https://plugverdict.com/plug-type-a/",
       "icon_svg_url": "https://plugverdict.com/plugs/type-a.svg",
+      "render_3d_url": "https://plugverdict.com/plugs/photo-a.webp",
       "notes": "NEMA 1-15 ungrounded plug with two flat parallel 1.5 mm blades spaced 12.7 mm apart. Modern North American outlets are polarized (wider 7.9 mm neutral blade), though travel plugs typically keep both blades narrow at 6.3 mm so they fit everywhere. Used on both 100–127 V grids (North America, Japan) and 220–240 V grids (Philippines, Peru, Thailand, China) — never rely on physical fit alone as proof of safe voltage."
     },
     "B": {
@@ -5679,6 +5681,7 @@
       "pins": 3,
       "page_url": "https://plugverdict.com/plug-type-b/",
       "icon_svg_url": "https://plugverdict.com/plugs/type-b.svg",
+      "render_3d_url": "https://plugverdict.com/plugs/photo-b.webp",
       "notes": "NEMA 5-15 grounded plug adding a U-shaped or round 4.8 mm earth pin centered below the two flat blades. Because the earth pin is longer, ground engages before live and neutral make contact. Many older buildings in Japan, Mexico, and Central America still have two-slot Type A receptacles that reject Type B plugs without a 3-to-2 grounding adapter."
     },
     "C": {
@@ -5688,6 +5691,7 @@
       "pins": 2,
       "page_url": "https://plugverdict.com/plug-type-c/",
       "icon_svg_url": "https://plugverdict.com/plugs/type-c.svg",
+      "render_3d_url": "https://plugverdict.com/plugs/photo-c.webp",
       "notes": "CEE 7/16 Europlug — a flat hexagonal unearthed 2.5 A plug with two 4.0 mm round pins on 19 mm centers that flex slightly inward to grip 19.0–19.4 mm sockets across Europe, Asia, and South America. Because it carries no earth contact, it safely slides into Type E, F, H, J, K, L (10 A), N, and O sockets for double-insulated devices, and must never be used to supply metal-chassis earthed appliances."
     },
     "D": {
@@ -5697,6 +5701,7 @@
       "pins": 3,
       "page_url": "https://plugverdict.com/plug-type-d/",
       "icon_svg_url": "https://plugverdict.com/plugs/type-d.svg",
+      "render_3d_url": "https://plugverdict.com/plugs/photo-d.webp",
       "notes": "Legacy British BS 546 (5 A) plug with three large round pins arranged in a triangle, topped by a thicker 7.06 mm earth pin. Still standard in older buildings across India, Nepal, Pakistan, Bangladesh, and parts of East and Southern Africa. Similar in layout to 15 A Type M but smaller in pin diameter and spacing, so the two do not interchange."
     },
     "E": {
@@ -5706,6 +5711,7 @@
       "pins": 2,
       "page_url": "https://plugverdict.com/plug-type-e/",
       "icon_svg_url": "https://plugverdict.com/plugs/type-e.svg",
+      "render_3d_url": "https://plugverdict.com/plugs/photo-e.webp",
       "notes": "CEE 7/5 French earthed plug featuring two 4.8 mm round pins (19 mm spacing) and a round female socket hole in the upper face to receive the earth pin protruding from a Type E wall outlet. Used in France, Belgium, Poland, Czechia, Slovakia, Morocco, and Tunisia. Modern CEE 7/7 hybrid plugs combine Type E's upper pinhole with Type F's side grounding clips; a pure Type E plug without side clips enters a Type F Schuko socket without earthing."
     },
     "F": {
@@ -5715,6 +5721,7 @@
       "pins": 2,
       "page_url": "https://plugverdict.com/plug-type-f/",
       "icon_svg_url": "https://plugverdict.com/plugs/type-f.svg",
+      "render_3d_url": "https://plugverdict.com/plugs/photo-f.webp",
       "notes": "CEE 7/4 Schuko ('Schutzkontakt') plug with a round body, two 4.8 mm round pins (19 mm spacing), and top/bottom metal grounding clips that engage side springs inside a recessed socket. Dominant across Germany, Spain, Netherlands, Austria, Scandinavia, South Korea, and Russia. Pure Type F plugs without a female earth pinhole fit Type E and Danish Type K sockets physically while dropping earth continuity — look for a CEE 7/7 hybrid plug if you travel across borders."
     },
     "G": {
@@ -5724,6 +5731,7 @@
       "pins": 3,
       "page_url": "https://plugverdict.com/plug-type-g/",
       "icon_svg_url": "https://plugverdict.com/plugs/type-g.svg",
+      "render_3d_url": "https://plugverdict.com/plugs/photo-g.webp",
       "notes": "British BS 1363 three-rectangular-blade plug carrying an internal replaceable cartridge fuse (3 A, 5 A, or 13 A) inside the plug body and partially sleeved live/neutral pins. The longer top earth pin opens internal shutters covering the live and neutral apertures in the socket, preventing foreign objects from entering. Physically incompatible with every other IEC socket type A–O."
     },
     "H": {
@@ -5733,6 +5741,7 @@
       "pins": 3,
       "page_url": "https://plugverdict.com/plug-type-h/",
       "icon_svg_url": "https://plugverdict.com/plugs/type-h.svg",
+      "render_3d_url": "https://plugverdict.com/plugs/photo-h.webp",
       "notes": "Israeli SI 32 three-pin plug unique to Israel and the Palestinian territories. Pre-1989 plugs used three flat blades arranged in a Y shape; the modern SI 32 standard replaced them with 4.5 mm round pins in the same Y layout while keeping wall sockets slotted to accept both flat and round Type H pins as well as two-pin Type C Europlugs (without earth)."
     },
     "I": {
@@ -5742,6 +5751,7 @@
       "pins": 3,
       "page_url": "https://plugverdict.com/plug-type-i/",
       "icon_svg_url": "https://plugverdict.com/plugs/type-i.svg",
+      "render_3d_url": "https://plugverdict.com/plugs/photo-i.webp",
       "notes": "AS/NZS 3112 / IRAM 2073 three-blade plug with flat live and neutral blades angled inward at 30° and a vertical bottom earth blade (often omitted on double-insulated Class II plugs). Standard across Australia, New Zealand, Pacific islands, China (socket inverted), and Argentina. Note that Argentina reverses live and neutral polarity relative to Australia/New Zealand, and standard 10 A plugs differ from 15 A plugs (which have a wider earth blade)."
     },
     "J": {
@@ -5751,6 +5761,7 @@
       "pins": 3,
       "page_url": "https://plugverdict.com/plug-type-j/",
       "icon_svg_url": "https://plugverdict.com/plugs/type-j.svg",
+      "render_3d_url": "https://plugverdict.com/plugs/photo-j.webp",
       "notes": "Swiss SEV 1011 plug with three 4.0 mm round pins in an offset flattened triangle and a recessed hexagonal socket collar. Designed so the plug cannot be inserted upside-down and live contacts sit recessed inside the well. Thin 4.0 mm Type C Europlugs fit Type J wall outlets (and Brazil's similar Type N will not, because Type N's earth pin offset differs: 3.0 mm vs 5.0 mm)."
     },
     "K": {
@@ -5760,6 +5771,7 @@
       "pins": 3,
       "page_url": "https://plugverdict.com/plug-type-k/",
       "icon_svg_url": "https://plugverdict.com/plugs/type-k.svg",
+      "render_3d_url": "https://plugverdict.com/plugs/photo-k.webp",
       "notes": "Danish Afsnit 107-2-D1 plug using two 4.8 mm round pins and a semicircular U-shaped bottom earth pin, designed so line and neutral cannot be reversed when inserted. Used in Denmark, Greenland, and the Faroe Islands. Crucial safety trap: Danish Type K sockets accept German Type F and French Type E plugs physically without engaging the Danish earth pin, leaving Class I metal-bodied appliances ungrounded."
     },
     "L": {
@@ -5769,6 +5781,7 @@
       "pins": 3,
       "page_url": "https://plugverdict.com/plug-type-l/",
       "icon_svg_url": "https://plugverdict.com/plugs/type-l.svg",
+      "render_3d_url": "https://plugverdict.com/plugs/photo-l.webp",
       "notes": "Italian CEI 23-50 plug with three round pins arranged in a straight line (earth in the center). Produced in two incompatible sizes: 10 A (4.0 mm pins, 19 mm outer spacing, accepts Type C Europlugs) and 16 A (5.0 mm pins, 26 mm outer spacing). Italian bipasso wall outlets accept both 10 A and 16 A Type L plugs, though older single-size 10 A outlets reject 16 A cords and Schuko plugs."
     },
     "M": {
@@ -5778,6 +5791,7 @@
       "pins": 3,
       "page_url": "https://plugverdict.com/plug-type-m/",
       "icon_svg_url": "https://plugverdict.com/plugs/type-m.svg",
+      "render_3d_url": "https://plugverdict.com/plugs/photo-m.webp",
       "notes": "BS 546 (15 A) heavy-duty plug with three large round pins in a wide triangle (7.06 mm live/neutral pins and an 8.71 mm top earth pin). Primary socket in South Africa, Lesotho, and Eswatini, and widely installed across India, Nepal, Singapore, Malaysia, and Hong Kong for air conditioners, heaters, and stage lighting. Too large to fit 5 A Type D outlets."
     },
     "N": {
@@ -5787,6 +5801,7 @@
       "pins": 3,
       "page_url": "https://plugverdict.com/plug-type-n/",
       "icon_svg_url": "https://plugverdict.com/plugs/type-n.svg",
+      "render_3d_url": "https://plugverdict.com/plugs/photo-n.webp",
       "notes": "Brazilian NBR 14136 / SANS 164-2 hexagonal plug built on IEC 60906-1 with a recessed socket well and an earth pin offset 3.0 mm from center (unlike Swiss Type J's 5.0 mm offset, preventing cross-mating). Comes in 10 A (4.0 mm pins, accepts Type C Europlugs) and 20 A (4.8 mm pins). Standard in Brazil and rolling out in South Africa."
     },
     "O": {
@@ -5796,6 +5811,7 @@
       "pins": 3,
       "page_url": "https://plugverdict.com/plug-type-o/",
       "icon_svg_url": "https://plugverdict.com/plugs/type-o.svg",
+      "render_3d_url": "https://plugverdict.com/plugs/photo-o.webp",
       "notes": "Thai TIS 166-2549 three-pin earthed plug with two 4.8 mm round power pins and an upper 4.8 mm earth pin centered in a rounded hexagon. Hybrid wall sockets installed across Thailand commonly accept Type A, Type B, Type C, and Type O plugs — meaning a Type O plug earths only in Type O sockets, while flat North American Type A/B plugs enter 230 V sockets without a voltage warning."
     }
   },

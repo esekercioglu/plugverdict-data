@@ -10,16 +10,18 @@ All JSON, CSV, and SVG endpoints below are served statically with `Access-Contro
 - [dataset.json](https://plugverdict.com/exports/dataset.json): Complete 5-table typed JSON bundle (`_meta`, `countries`, `plug_types`, `compatibility`, `device_classes`, `regions`).
 - [plugverdict-dataset.zip](https://plugverdict.com/exports/plugverdict-dataset.zip): Complete ZIP archive containing all 5 CSVs, both JSON exports, and `README.md`.
 - [countries.csv](https://plugverdict.com/exports/countries.csv): 243 countries & territories (`country_code`, `name`, `supply_voltages`, `frequency_hz`, `socket_types_current`, `socket_types_legacy`, `variation_type`, `status`, `human_verified`, `caveats_url`, `notes`, `page_url`).
-- [plug_types.csv](https://plugverdict.com/exports/plug_types.csv): 15 IEC plug types A–O (`plug_type`, `name`, `earthed`, `pins`, `notes`, `page_url`, `icon_svg_url`).
+- [plug_types.csv](https://plugverdict.com/exports/plug_types.csv): 15 IEC plug types A–O (`plug_type`, `name`, `earthed`, `pins`, `notes`, `page_url`, `icon_svg_url`, `render_3d_url`).
 - [compatibility.csv](https://plugverdict.com/exports/compatibility.csv): Full 15 × 15 plug-to-socket compatibility and earth-preservation matrix (`plug_type`, `socket_type`, `fits`, `earth_preserved`, `notes`).
 - [device_classes.csv](https://plugverdict.com/exports/device_classes.csv): 28 travel appliance classes (`class_id`, `name`, `voltage_tolerance`, `load_type`, `wattage_min`, `wattage_max`, `frequency_sensitive`, `requires_earth`, `medical`, `notes`).
 - [regions.csv](https://plugverdict.com/exports/regions.csv): 8 regional overrides (`region_id`, `country_code`, `name`, `certainty`, `aliases`, `supply_voltages`, `frequency_hz`, `socket_types`, `notes`).
 - [data.json](https://plugverdict.com/data.json): Compact frontend payload powering the client-side rule engine.
 
-## Free SVG Plug Icons (CC BY 4.0)
+## Free SVG Plug Icons & 3D Renders (CC BY 4.0)
 
 - [plugverdict-plug-icons-svg.zip](https://plugverdict.com/exports/plugverdict-plug-icons-svg.zip): ZIP archive of all 15 uniform, centered SVG schematics (`type-a.svg` through `type-o.svg`) with `prefers-color-scheme` light/dark support.
 - Direct hotlinkable CORS-enabled SVG URLs: `https://plugverdict.com/plugs/type-a.svg` through `https://plugverdict.com/plugs/type-o.svg` (lowercase letter `a`–`o`).
+- [plugverdict-plug-renders-3d.zip](https://plugverdict.com/exports/plugverdict-plug-renders-3d.zip): ZIP archive of all 15 uniform matte 3D plug renders (`512×512` PNG + `400×400` WebP), cordless and unmarked.
+- Direct hotlinkable CORS-enabled 3D WebP URLs: `https://plugverdict.com/plugs/photo-a.webp` through `https://plugverdict.com/plugs/photo-o.webp` (400 px) and `photo-{a..o}-sm.webp` (176 px).
 
 ## Verification Grades & Accuracy Notes
 

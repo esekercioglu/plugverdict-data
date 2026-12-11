@@ -2,10 +2,10 @@
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-Clean, normalized **CC BY 4.0** open dataset and uniform SVG icon set covering:
+Clean, normalized **CC BY 4.0** open dataset, 2D SVG icon pack, and matte 3D plug render set covering:
 
 - **243 ISO 3166-1 countries & territories** (nominal voltage, mains frequency, current & legacy IEC sockets, regional overrides, and canonical `page_url`)
-- **15 IEC lettered plug types (`A`–`O`)** with pin counts, earthing metadata, and **15 uniform light/dark-adaptive SVG icons**
+- **15 IEC lettered plug types (`A`–`O`)** with pin counts, earthing metadata, **15 uniform light/dark-adaptive SVG icons**, and **15 uniform matte 3D plug renders (WebP + PNG ZIP)**
 - **225 plug-into-socket physical mating pairs** (28 fit; **13 fit while silently dropping protective earth**)
 - **28 travel appliance classes** (dual vs. single voltage, load type, wattage range, frequency sensitivity, earthing & medical flags)
 - **8 sub-national regional grid overrides** across 4 split-grid countries (`JP`, `BR`, etc.)
@@ -21,11 +21,12 @@ No API key, no rate limits, and `Access-Control-Allow-Origin: *` enabled on all 
 | `data/countries.json` | JSON | ISO-2 keyed lookup (`countries["JP"]`) with typed arrays, embedded `regions`, and `page_url`. | https://plugverdict.com/exports/countries.json |
 | `data/dataset.json` | JSON | Complete 5-table typed JSON bundle (`countries`, `plug_types`, `compatibility`, `device_classes`, `regions`). | https://plugverdict.com/exports/dataset.json |
 | `data/countries.csv` | CSV | 243 territories with `status`, `caveats_url`, and `page_url`. | https://plugverdict.com/exports/countries.csv |
-| `data/plug_types.csv` | CSV | 15 IEC plug types with `page_url` and `icon_svg_url`. | https://plugverdict.com/exports/plug_types.csv |
+| `data/plug_types.csv` | CSV | 15 IEC plug types with `page_url`, `icon_svg_url`, and `render_3d_url`. | https://plugverdict.com/exports/plug_types.csv |
 | `data/compatibility.csv` | CSV | Full 15 × 15 plug-to-socket mating & protective-earth matrix. | https://plugverdict.com/exports/compatibility.csv |
 | `data/device_classes.csv` | CSV | 28 travel appliance classes. | https://plugverdict.com/exports/device_classes.csv |
 | `data/regions.csv` | CSV | 8 sub-national grid overrides. | https://plugverdict.com/exports/regions.csv |
 | `icons/type-{a..o}.svg` | SVG | 15 uniform IEC plug schematics (`prefers-color-scheme` light/dark adaptive). | https://plugverdict.com/exports/plugverdict-plug-icons-svg.zip |
+| `renders-3d/type-{a..o}.webp` | WebP / PNG | 15 cordless matte 3D plug renders (`400×400` WebP here; 512 px PNG + WebP ZIP on site). | https://plugverdict.com/exports/plugverdict-plug-renders-3d.zip |
 | `llms.txt` | Markdown | Machine-readable endpoint, schema, and URL-template guide for AI coding agents. | https://plugverdict.com/llms.txt |
 
 ---
@@ -100,27 +101,27 @@ A plug physically entering a wall socket does **not** mean protective earth surv
 
 ---
 
-## Free SVG Plug Icons (`icons/`, CC BY 4.0)
+## Free SVG Plug Icons & 3D Renders (`icons/`, `renders-3d/`, CC BY 4.0)
 
-All 15 standardized IEC plug schematics live in [`icons/`](icons/) and are hotlinkable via CORS at `https://plugverdict.com/plugs/type-{a..o}.svg`. Every SVG embeds a `@media (prefers-color-scheme: dark)` stylesheet so it renders cleanly on both light and dark UIs.
+All 15 standardized IEC plug schematics live in [`icons/`](icons/) (hotlinkable via CORS at `https://plugverdict.com/plugs/type-{a..o}.svg`, with `@media (prefers-color-scheme: dark)` support), alongside 15 cordless matte 3D studio renders in [`renders-3d/`](renders-3d/) (hotlinkable at `https://plugverdict.com/plugs/photo-{a..o}.webp` or as a 512 px PNG + WebP bundle via [`plugverdict-plug-renders-3d.zip`](https://plugverdict.com/exports/plugverdict-plug-renders-3d.zip)).
 
-| Icon | Standard page | Name | Earthed | Pins | File |
-|---|---|---|---:|---:|---|
-| <img src="icons/type-a.svg" width="28" height="28" alt="Type A"> | [Type A](https://plugverdict.com/plug-type-a/) | Type A (NEMA 1-15, ungrounded) | No | 2 | `icons/type-a.svg` |
-| <img src="icons/type-b.svg" width="28" height="28" alt="Type B"> | [Type B](https://plugverdict.com/plug-type-b/) | Type B (NEMA 5-15, grounded) | Yes | 3 | `icons/type-b.svg` |
-| <img src="icons/type-c.svg" width="28" height="28" alt="Type C"> | [Type C](https://plugverdict.com/plug-type-c/) | Type C (CEE 7/16 Europlug) | No | 2 | `icons/type-c.svg` |
-| <img src="icons/type-d.svg" width="28" height="28" alt="Type D"> | [Type D](https://plugverdict.com/plug-type-d/) | Type D (BS 546, 5 A) | Yes | 3 | `icons/type-d.svg` |
-| <img src="icons/type-e.svg" width="28" height="28" alt="Type E"> | [Type E](https://plugverdict.com/plug-type-e/) | Type E (CEE 7/5, French) | Yes | 2 | `icons/type-e.svg` |
-| <img src="icons/type-f.svg" width="28" height="28" alt="Type F"> | [Type F](https://plugverdict.com/plug-type-f/) | Type F (CEE 7/4, Schuko) | Yes | 2 | `icons/type-f.svg` |
-| <img src="icons/type-g.svg" width="28" height="28" alt="Type G"> | [Type G](https://plugverdict.com/plug-type-g/) | Type G (BS 1363) | Yes | 3 | `icons/type-g.svg` |
-| <img src="icons/type-h.svg" width="28" height="28" alt="Type H"> | [Type H](https://plugverdict.com/plug-type-h/) | Type H (SI 32, Israel) | Yes | 3 | `icons/type-h.svg` |
-| <img src="icons/type-i.svg" width="28" height="28" alt="Type I"> | [Type I](https://plugverdict.com/plug-type-i/) | Type I (AS/NZS 3112) | Yes | 3 | `icons/type-i.svg` |
-| <img src="icons/type-j.svg" width="28" height="28" alt="Type J"> | [Type J](https://plugverdict.com/plug-type-j/) | Type J (SEV 1011, Swiss) | Yes | 3 | `icons/type-j.svg` |
-| <img src="icons/type-k.svg" width="28" height="28" alt="Type K"> | [Type K](https://plugverdict.com/plug-type-k/) | Type K (Afsnit 107-2-D1, Danish) | Yes | 3 | `icons/type-k.svg` |
-| <img src="icons/type-l.svg" width="28" height="28" alt="Type L"> | [Type L](https://plugverdict.com/plug-type-l/) | Type L (CEI 23-50, Italian) | Yes | 3 | `icons/type-l.svg` |
-| <img src="icons/type-m.svg" width="28" height="28" alt="Type M"> | [Type M](https://plugverdict.com/plug-type-m/) | Type M (BS 546, 15 A) | Yes | 3 | `icons/type-m.svg` |
-| <img src="icons/type-n.svg" width="28" height="28" alt="Type N"> | [Type N](https://plugverdict.com/plug-type-n/) | Type N (NBR 14136, Brazilian) | Yes | 3 | `icons/type-n.svg` |
-| <img src="icons/type-o.svg" width="28" height="28" alt="Type O"> | [Type O](https://plugverdict.com/plug-type-o/) | Type O (TIS 166-2549, Thai) | Yes | 3 | `icons/type-o.svg` |
+| 2D SVG | 3D Render | Standard page | Name | Earthed | Pins | Files |
+|---|---|---|---|---:|---:|---|
+| <img src="icons/type-a.svg" width="28" height="28" alt="Type A SVG"> | <img src="renders-3d/type-a.webp" width="48" height="48" alt="Type A 3D render"> | [Type A](https://plugverdict.com/plug-type-a/) | Type A (NEMA 1-15, ungrounded) | No | 2 | `icons/type-a.svg`, `renders-3d/type-a.webp` |
+| <img src="icons/type-b.svg" width="28" height="28" alt="Type B SVG"> | <img src="renders-3d/type-b.webp" width="48" height="48" alt="Type B 3D render"> | [Type B](https://plugverdict.com/plug-type-b/) | Type B (NEMA 5-15, grounded) | Yes | 3 | `icons/type-b.svg`, `renders-3d/type-b.webp` |
+| <img src="icons/type-c.svg" width="28" height="28" alt="Type C SVG"> | <img src="renders-3d/type-c.webp" width="48" height="48" alt="Type C 3D render"> | [Type C](https://plugverdict.com/plug-type-c/) | Type C (CEE 7/16 Europlug) | No | 2 | `icons/type-c.svg`, `renders-3d/type-c.webp` |
+| <img src="icons/type-d.svg" width="28" height="28" alt="Type D SVG"> | <img src="renders-3d/type-d.webp" width="48" height="48" alt="Type D 3D render"> | [Type D](https://plugverdict.com/plug-type-d/) | Type D (BS 546, 5 A) | Yes | 3 | `icons/type-d.svg`, `renders-3d/type-d.webp` |
+| <img src="icons/type-e.svg" width="28" height="28" alt="Type E SVG"> | <img src="renders-3d/type-e.webp" width="48" height="48" alt="Type E 3D render"> | [Type E](https://plugverdict.com/plug-type-e/) | Type E (CEE 7/5, French) | Yes | 2 | `icons/type-e.svg`, `renders-3d/type-e.webp` |
+| <img src="icons/type-f.svg" width="28" height="28" alt="Type F SVG"> | <img src="renders-3d/type-f.webp" width="48" height="48" alt="Type F 3D render"> | [Type F](https://plugverdict.com/plug-type-f/) | Type F (CEE 7/4, Schuko) | Yes | 2 | `icons/type-f.svg`, `renders-3d/type-f.webp` |
+| <img src="icons/type-g.svg" width="28" height="28" alt="Type G SVG"> | <img src="renders-3d/type-g.webp" width="48" height="48" alt="Type G 3D render"> | [Type G](https://plugverdict.com/plug-type-g/) | Type G (BS 1363) | Yes | 3 | `icons/type-g.svg`, `renders-3d/type-g.webp` |
+| <img src="icons/type-h.svg" width="28" height="28" alt="Type H SVG"> | <img src="renders-3d/type-h.webp" width="48" height="48" alt="Type H 3D render"> | [Type H](https://plugverdict.com/plug-type-h/) | Type H (SI 32, Israel) | Yes | 3 | `icons/type-h.svg`, `renders-3d/type-h.webp` |
+| <img src="icons/type-i.svg" width="28" height="28" alt="Type I SVG"> | <img src="renders-3d/type-i.webp" width="48" height="48" alt="Type I 3D render"> | [Type I](https://plugverdict.com/plug-type-i/) | Type I (AS/NZS 3112) | Yes | 3 | `icons/type-i.svg`, `renders-3d/type-i.webp` |
+| <img src="icons/type-j.svg" width="28" height="28" alt="Type J SVG"> | <img src="renders-3d/type-j.webp" width="48" height="48" alt="Type J 3D render"> | [Type J](https://plugverdict.com/plug-type-j/) | Type J (SEV 1011, Swiss) | Yes | 3 | `icons/type-j.svg`, `renders-3d/type-j.webp` |
+| <img src="icons/type-k.svg" width="28" height="28" alt="Type K SVG"> | <img src="renders-3d/type-k.webp" width="48" height="48" alt="Type K 3D render"> | [Type K](https://plugverdict.com/plug-type-k/) | Type K (Afsnit 107-2-D1, Danish) | Yes | 3 | `icons/type-k.svg`, `renders-3d/type-k.webp` |
+| <img src="icons/type-l.svg" width="28" height="28" alt="Type L SVG"> | <img src="renders-3d/type-l.webp" width="48" height="48" alt="Type L 3D render"> | [Type L](https://plugverdict.com/plug-type-l/) | Type L (CEI 23-50, Italian) | Yes | 3 | `icons/type-l.svg`, `renders-3d/type-l.webp` |
+| <img src="icons/type-m.svg" width="28" height="28" alt="Type M SVG"> | <img src="renders-3d/type-m.webp" width="48" height="48" alt="Type M 3D render"> | [Type M](https://plugverdict.com/plug-type-m/) | Type M (BS 546, 15 A) | Yes | 3 | `icons/type-m.svg`, `renders-3d/type-m.webp` |
+| <img src="icons/type-n.svg" width="28" height="28" alt="Type N SVG"> | <img src="renders-3d/type-n.webp" width="48" height="48" alt="Type N 3D render"> | [Type N](https://plugverdict.com/plug-type-n/) | Type N (NBR 14136, Brazilian) | Yes | 3 | `icons/type-n.svg`, `renders-3d/type-n.webp` |
+| <img src="icons/type-o.svg" width="28" height="28" alt="Type O SVG"> | <img src="renders-3d/type-o.webp" width="48" height="48" alt="Type O 3D render"> | [Type O](https://plugverdict.com/plug-type-o/) | Type O (TIS 166-2549, Thai) | Yes | 3 | `icons/type-o.svg`, `renders-3d/type-o.webp` |
 
 ---
 
