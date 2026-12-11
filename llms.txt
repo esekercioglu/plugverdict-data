@@ -6,11 +6,11 @@ All JSON, CSV, and SVG endpoints below are served statically with `Access-Contro
 
 ## Zero-Auth CORS Endpoints (CC BY 4.0)
 
-- [countries.json](https://plugverdict.com/exports/countries.json): ISO-2 keyed country lookup (`countries["JP"]`) with typed integer arrays (`supply_voltages`, `frequency_hz`), string arrays (`socket_types_current`, `socket_types_legacy`), embedded `regions`, verification `status`, `caveats_url`, and canonical `page_url`.
+- [countries.json](https://plugverdict.com/exports/countries.json): ISO-2 keyed country lookup (`countries["JP"]`) with typed integer arrays (`supply_voltages`, `frequency_hz`), string arrays (`socket_types_current`, `socket_types_legacy`), embedded `regions`, verification `status`, `caveats_url`, canonical `page_url`, and `_meta` SVG/3D render URL templates.
 - [dataset.json](https://plugverdict.com/exports/dataset.json): Complete 5-table typed JSON bundle (`_meta`, `countries`, `plug_types`, `compatibility`, `device_classes`, `regions`).
 - [plugverdict-dataset.zip](https://plugverdict.com/exports/plugverdict-dataset.zip): Complete ZIP archive containing all 5 CSVs, both JSON exports, and `README.md`.
 - [countries.csv](https://plugverdict.com/exports/countries.csv): 243 countries & territories (`country_code`, `name`, `supply_voltages`, `frequency_hz`, `socket_types_current`, `socket_types_legacy`, `variation_type`, `status`, `human_verified`, `caveats_url`, `notes`, `page_url`).
-- [plug_types.csv](https://plugverdict.com/exports/plug_types.csv): 15 IEC plug types A–O (`plug_type`, `name`, `earthed`, `pins`, `notes`, `page_url`, `icon_svg_url`, `render_3d_url`).
+- [plug_types.csv](https://plugverdict.com/exports/plug_types.csv): 15 IEC plug types A–O (`plug_type`, `name`, `earthed`, `pins`, `appearance`, `render_alt`, `notes`, `page_url`, `icon_svg_url`, `render_3d_url`).
 - [compatibility.csv](https://plugverdict.com/exports/compatibility.csv): Full 15 × 15 plug-to-socket compatibility and earth-preservation matrix (`plug_type`, `socket_type`, `fits`, `earth_preserved`, `notes`).
 - [device_classes.csv](https://plugverdict.com/exports/device_classes.csv): 28 travel appliance classes (`class_id`, `name`, `voltage_tolerance`, `load_type`, `wattage_min`, `wattage_max`, `frequency_sensitive`, `requires_earth`, `medical`, `notes`).
 - [regions.csv](https://plugverdict.com/exports/regions.csv): 8 regional overrides (`region_id`, `country_code`, `name`, `certainty`, `aliases`, `supply_voltages`, `frequency_hz`, `socket_types`, `notes`).
@@ -20,8 +20,26 @@ All JSON, CSV, and SVG endpoints below are served statically with `Access-Contro
 
 - [plugverdict-plug-icons-svg.zip](https://plugverdict.com/exports/plugverdict-plug-icons-svg.zip): ZIP archive of all 15 uniform, centered SVG schematics (`type-a.svg` through `type-o.svg`) with `prefers-color-scheme` light/dark support.
 - Direct hotlinkable CORS-enabled SVG URLs: `https://plugverdict.com/plugs/type-a.svg` through `https://plugverdict.com/plugs/type-o.svg` (lowercase letter `a`–`o`).
-- [plugverdict-plug-renders-3d.zip](https://plugverdict.com/exports/plugverdict-plug-renders-3d.zip): ZIP archive of all 15 uniform matte 3D plug renders (`512×512` PNG + `400×400` WebP), cordless and unmarked.
+- [plugverdict-plug-renders-3d.zip](https://plugverdict.com/exports/plugverdict-plug-renders-3d.zip): ZIP archive of all 15 uniform matte 3D plug renders (`512×512` PNG + `400×400` WebP), cordless and unmarked, with ready-to-paste `render_alt` descriptions.
 - Direct hotlinkable CORS-enabled 3D WebP URLs: `https://plugverdict.com/plugs/photo-a.webp` through `https://plugverdict.com/plugs/photo-o.webp` (400 px) and `photo-{a..o}-sm.webp` (176 px).
+
+## IEC Plug Visual Reference (Types A–O)
+
+- **Type A** (Type A (NEMA 1-15, ungrounded)): Two flat parallel vertical metal blades on a compact unearthed rectangular body. 3D render: https://plugverdict.com/plugs/photo-a.webp | SVG: https://plugverdict.com/plugs/type-a.svg
+- **Type B** (Type B (NEMA 5-15, grounded)): Two flat parallel vertical metal blades above a centered round bottom earth pin. 3D render: https://plugverdict.com/plugs/photo-b.webp | SVG: https://plugverdict.com/plugs/type-b.svg
+- **Type C** (Type C (CEE 7/16 Europlug)): Flat hexagonal unearthed body with two thin round pins and dark insulated base sleeves. 3D render: https://plugverdict.com/plugs/photo-c.webp | SVG: https://plugverdict.com/plugs/type-c.svg
+- **Type D** (Type D (BS 546, 5 A)): Compact triangular body with three round metal pins in a triangle and a thicker top earth pin. 3D render: https://plugverdict.com/plugs/photo-d.webp | SVG: https://plugverdict.com/plugs/type-d.svg
+- **Type E** (Type E (CEE 7/5, French)): Round cylindrical body with two thick round pins below an upper female earth pinhole. 3D render: https://plugverdict.com/plugs/photo-e.webp | SVG: https://plugverdict.com/plugs/type-e.svg
+- **Type F** (Type F (CEE 7/4, Schuko)): Round Schuko body with side guide lugs, two thick round pins, and top-and-bottom metal earth clips. 3D render: https://plugverdict.com/plugs/photo-f.webp | SVG: https://plugverdict.com/plugs/type-f.svg
+- **Type G** (Type G (BS 1363)): Three thick rectangular blades in a triangle, vertical top earth pin above two horizontal dark-sleeved pins. 3D render: https://plugverdict.com/plugs/photo-g.webp | SVG: https://plugverdict.com/plugs/type-g.svg
+- **Type H** (Type H (SI 32, Israel)): Rounded triangular face with three round metal pins arranged in a Y shape, earth pin centered at bottom. 3D render: https://plugverdict.com/plugs/photo-h.webp | SVG: https://plugverdict.com/plugs/type-h.svg
+- **Type I** (Type I (AS/NZS 3112)): Two flat inward-angled upper blades in a V shape above a vertical flat bottom earth blade. 3D render: https://plugverdict.com/plugs/photo-i.webp | SVG: https://plugverdict.com/plugs/type-i.svg
+- **Type J** (Type J (SEV 1011, Swiss)): Flat hexagonal body with three thin round pins, middle earth pin offset below two dark-sleeved outer pins. 3D render: https://plugverdict.com/plugs/photo-j.webp | SVG: https://plugverdict.com/plugs/type-j.svg
+- **Type K** (Type K (Afsnit 107-2-D1, Danish)): Round cylindrical body with two round power pins above a flat-topped semicircular bottom earth pin. 3D render: https://plugverdict.com/plugs/photo-k.webp | SVG: https://plugverdict.com/plugs/type-k.svg
+- **Type L** (Type L (CEI 23-50, Italian)): Oval body with three round pins in a straight row, bare center earth pin between two dark-sleeved outer pins. 3D render: https://plugverdict.com/plugs/photo-l.webp | SVG: https://plugverdict.com/plugs/type-l.svg
+- **Type M** (Type M (BS 546, 15 A)): Large triangular body with three heavy round metal pins in a wide triangle, oversized earth pin at top. 3D render: https://plugverdict.com/plugs/photo-m.webp | SVG: https://plugverdict.com/plugs/type-m.svg
+- **Type N** (Type N (NBR 14136, Brazilian)): Flat hexagonal body with three round pins, middle earth pin slightly offset between two dark-sleeved outer pins. 3D render: https://plugverdict.com/plugs/photo-n.webp | SVG: https://plugverdict.com/plugs/type-n.svg
+- **Type O** (Type O (TIS 166-2549, Thai)): Rounded hexagonal body with three round pins, bare top earth pin above two dark-sleeved lower pins. 3D render: https://plugverdict.com/plugs/photo-o.webp | SVG: https://plugverdict.com/plugs/type-o.svg
 
 ## Verification Grades & Accuracy Notes
 
