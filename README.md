@@ -1,14 +1,22 @@
-# PlugVerdict — World Plugs, Mains Voltage & Socket Compatibility Dataset
+# PlugVerdict — Open Electrical Compatibility Datasets (World Plugs, Voltage & USB-C)
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-Clean, normalized **CC BY 4.0** open dataset, 2D SVG icon pack, and matte 3D plug render set covering:
+Clean, normalized **CC BY 4.0** open datasets, 2D SVG icon pack, and matte 3D plug render set published from [`plugverdict.com`](https://plugverdict.com/):
+
+## Repository Layout
+
+| Pillar | Folder | Contents | Interactive Tool |
+|---|---|---|---|
+| **1. World Plugs & Mains Voltage** | [`data/`](data/), [`icons/`](icons/), [`renders-3d/`](renders-3d/) | **243 countries**, **15 IEC plug types (`A`–`O`)**, **225 mating/earth pairs**, **28 device classes**, **8 regional overrides**, **15 SVGs**, **15 3D WebP renders**. | [https://plugverdict.com/](https://plugverdict.com/) |
+| **2. USB-C, USB-PD & Airline Power Banks** | [`usbc/`](usbc/) · [**Read `usbc/README.md` →**](usbc/README.md) | **32 devices**, **19 chargers/ports**, **11 cable tiers**, **9 airline/regulator policies**, **10 port symbols**, **12 mismatch anomalies**. | [https://plugverdict.com/usb-c/](https://plugverdict.com/usb-c/) |
 
 - **243 ISO 3166-1 countries & territories** (nominal voltage, mains frequency, current & legacy IEC sockets, regional overrides, and canonical `page_url`)
 - **15 IEC lettered plug types (`A`–`O`)** with pin counts, earthing metadata, **15 uniform light/dark-adaptive SVG icons**, and **15 uniform matte 3D plug renders (WebP + PNG ZIP)**
 - **225 plug-into-socket physical mating pairs** (28 fit; **13 fit while silently dropping protective earth**)
 - **28 travel appliance classes** (dual vs. single voltage, load type, wattage range, frequency sensitivity, earthing & medical flags)
 - **8 sub-national regional grid overrides** across 4 split-grid countries (`JP`, `BR`, etc.)
+- **USB-C Power Delivery, cables & airline power banks** — see [`usbc/README.md`](usbc/README.md) for anomaly breakdowns, 2025–2026 cabin bans (CAAC 3C, MLIT, MOLIT, SIA, Emirates), and cable tier tables
 
 ---
 
@@ -176,5 +184,16 @@ Electrical plug and voltage data from [PlugVerdict](https://plugverdict.com/data
 
 ## Field Corrections & Feedback
 
-Notice a regional wiring quirk, legacy socket in active use, or discrepancy in one of the unverified rows?
+Notice a regional wiring quirk, legacy socket in active use, discrepancy in an unverified row, or new USB-C / airline power-bank rule?
 Open an issue in this repository with a local utility, regulator, or standards citation (or email `info@plugverdict.com`).
+
+---
+
+## Pillar 2: USB-C Power Delivery, Cables & Airline Power Banks (`usbc/`)
+
+Full documentation, quickstart snippets, all **12 mismatch anomalies**, the **2025–2026 airline power-bank policy table** (FAA/TSA, EASA, IATA, CAAC 3C/CCC, UK CAA, Japan MLIT, South Korea MOLIT, Singapore Airlines, Emirates), and the **cable tier matrix** live in **[`usbc/README.md`](usbc/README.md)**.
+
+- **Live CORS JSON bundle:** https://plugverdict.com/exports/usbc/usbc-dataset.json
+- **Live ZIP bundle:** https://plugverdict.com/exports/usbc/plugverdict-usbc-dataset.zip
+- **Interactive checkers:** [https://plugverdict.com/usb-c/](https://plugverdict.com/usb-c/) · [https://plugverdict.com/usb-c/power-bank-airline-limit/](https://plugverdict.com/usb-c/power-bank-airline-limit/)
+- **Cable guide:** [https://plugverdict.com/usb-c/60w-vs-100w-vs-240w-cables/](https://plugverdict.com/usb-c/60w-vs-100w-vs-240w-cables/)

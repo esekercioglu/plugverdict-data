@@ -8,6 +8,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Ongoing primary-source verification per row and per strict column; see [caveats](https://plugverdict.com/caveats/).
 
+## [2026-12-20]
+
+### Added
+- Pillar 2 USB-C dataset under `usbc/` (93 rows across 6 CSV tables + typed JSON bundle + dedicated `usbc/README.md`):
+  - `usbc/devices.csv` (32 device profiles — PDOs, PPS/alt-PPS, PD 3.2 SPR AVS, 5 A needs, CC-pin resistor bugs, USB 3.2 Gen 2×2, DP Alt Mode, Thunderbolt)
+  - `usbc/chargers.csv` (19 chargers & host ports — legacy USB-A, airplane seat ports, multi-port GaN active splits & VBUS resets, deprecated 12 V PDO, PPS/AVS ceilings)
+  - `usbc/cables.csv` (11 cable tiers — 60 W / 100 W / 240 W EPR USB 2.0, USB 3.2 10/20 Gbps, passive/active TB3 including 480 Mbps fallback, TB4/USB4, TB5, A-to-C, MagSafe 3)
+  - `usbc/airlines_battery.csv` (9 regulator & airline power-bank policies — FAA/TSA, EASA, IATA, CAAC 3C/CCC stamp, UK CAA, Japan MLIT, South Korea MOLIT, Singapore Airlines, Emirates)
+  - `usbc/port_symbols.csv` (10 official USB-C port and cable markings)
+  - `usbc/anomalies.csv` (12 structured mismatch traps)
+  - `usbc/usbc-dataset.json` (complete 6-table typed JSON bundle with `_meta` attribution & URL templates)
+- Zero-auth CORS endpoints mirrored at `https://plugverdict.com/exports/usbc/` (including `plugverdict-usbc-dataset.zip`) and `https://plugverdict.com/usb-c/data.json`.
+- Updated root `README.md` with a two-pillar overview, `CITATION.cff` with USB-C keywords, and `llms.txt` with all USB-C endpoints and deep-link templates.
+
 ## [2026-12-11]
 
 ### Added

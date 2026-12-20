@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "PlugVerdict World Plugs, Mains Voltage & Socket Compatibility Dataset"
-message: "If you use this dataset or SVG icon pack, please cite it using the metadata below."
+title: "PlugVerdict Open Electrical Compatibility Datasets (World Plugs, Mains Voltage & USB-C)"
+message: "If you use these datasets, SVG icon pack, or 3D plug renders, please cite them using the metadata below."
 type: dataset
 authors:
   - name: "PlugVerdict"
@@ -10,12 +10,18 @@ url: "https://plugverdict.com/data/"
 repository-code: "https://github.com/esekercioglu/plugverdict-data"
 license: "CC-BY-4.0"
 license-url: "https://creativecommons.org/licenses/by/4.0/"
-date-released: "2026-12-11"
+date-released: "2026-12-20"
 keywords:
   - electrical-plugs
   - mains-voltage
   - socket-types
   - iec-60083
+  - usb-c
+  - usb-pd
+  - pps
+  - power-bank
+  - airline-regulations
+  - thunderbolt
   - travel-data
   - open-data
   - svg-icons

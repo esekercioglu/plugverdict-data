@@ -1,0 +1,12 @@
+cable_id,label,connector_pair,max_amps,max_volts,max_watts,has_emarker,data_gbps,usb3_fallback_gbps,supports_dp_alt,supports_tb,max_passive_length_m,notes
+usbc_60w_usb2,60 W USB-C charging cable (USB 2.0),C-to-C,3,20,60,FALSE,0.48,0.48,FALSE,none,3.0,"Unmarked default cable; no e-marker, 3 A (60 W max), 480 Mbps data, no video. Works on Pi 4 Rev 1.1."
+usbc_100w_usb2,100 W USB-C charging cable (5 A USB 2.0),C-to-C,5,20,100,TRUE,0.48,0.48,FALSE,none,2.0,"E-marker unlocks 5 A (100 W PD 3.0 & S24 Ultra 45 W PPS), still 480 Mbps and no video."
+usbc_240w_epr_usb2,240 W EPR charging cable (5 A USB 2.0),C-to-C,5,48,240,TRUE,0.48,0.48,FALSE,none,2.0,"EPR e-marker handles 28–48 V / 5 A (140–240 W charging), still 480 Mbps and no video."
+usbc_usb32_10g_100w,USB 3.2 10 Gbps + DP Alt (100 W),C-to-C,5,20,100,TRUE,10,10,TRUE,none,1.0,"10 Gbps SSDs, single 4K60 DP Alt Mode displays, and 100 W charging."
+usbc_usb32_20g_240w,USB 3.2 20 Gbps + DP Alt (240 W EPR),C-to-C,5,48,240,TRUE,20,20,TRUE,none,1.0,"20 Gbps Gen 2x2 data (10 Gbps on Macs), DP Alt Mode video, and 240 W EPR charging."
+usbc_tb3_passive_2m_20g,Passive Thunderbolt 3 cable (2 m / 20 Gbps),C-to-C,5,20,100,TRUE,20,10,TRUE,tb3,2.0,Long passive TB3 (>0.8 m) drops Thunderbolt speed from 40 Gbps to 20 Gbps; USB 3.2 still works at 10 Gbps.
+usbc_tb3_active_2m,Active Thunderbolt 3 cable (2 m / 40 Gbps),C-to-C,5,20,100,TRUE,40,0.48,TRUE,tb3,2.0,Active retimers run TB3 at 40 Gbps but omit USB 3.x fallback — plain USB 3.2 SSDs drop to 480 Mbps (USB 2.0).
+usbc_tb4_usb4_240w,Thunderbolt 4 / USB4 40 Gbps (240 W EPR),C-to-C,5,48,240,TRUE,40,20,TRUE,tb4,1.0,"Universal certified cable: 40 Gbps, USB 3.2 fallback, dual-4K / TB4 docks, and 240 W EPR."
+usbc_tb5_80g_240w,Thunderbolt 5 / USB4 v2 80 Gbps (240 W EPR),C-to-C,5,48,240,TRUE,80,20,TRUE,tb5,1.0,"80 Gbps symmetric (120 Gbps asymmetric display boost), USB 3.2 fallback, and 240 W EPR."
+usba_to_usbc,USB-A to USB-C cable (legacy),A-to-C,3,5,15,FALSE,0.48,0.48,FALSE,none,2.0,"5 V max (no PD, no PPS, no AVS, no video) — bypasses missing-Rd / shared-Rd C-to-C bugs."
+usbc_to_magsafe3,USB-C to MagSafe 3 cable (Apple 140 W),C-to-MagSafe3,5,28,140,TRUE,0,0,FALSE,none,2.0,Apple proprietary MagSafe 3 power-only lead; unlocks 140 W on M1/M2/M3/M4 MacBook Pro 16-inch.

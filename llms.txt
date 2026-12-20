@@ -80,9 +80,28 @@ When reusing the data or SVG icons, include a link to PlugVerdict under CC BY 4.
 - HTML (per country using `page_url`): `Electrical plug and voltage data for {name} from <a href="{page_url}">PlugVerdict</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).`
 - Markdown: `Electrical plug and voltage data from [PlugVerdict](https://plugverdict.com/data/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).`
 
+## USB-C Power Delivery, Cables & Airline Power-Bank Dataset (CC BY 4.0)
+
+Open structured dataset covering 32 devices, 19 chargers/ports, 11 cable tiers, 9 regulator & airline power-bank policies (including 2025–2026 CAAC 3C/CCC, MLIT, MOLIT, SIA, and Emirates rules), 10 official port symbols, and 12 documented mismatch anomalies.
+
+- [usbc-dataset.json](https://plugverdict.com/exports/usbc/usbc-dataset.json): Complete 6-table typed JSON bundle (`_meta`, `devices`, `chargers`, `cables`, `airlines_battery`, `port_symbols`, `anomalies`).
+- [plugverdict-usbc-dataset.zip](https://plugverdict.com/exports/usbc/plugverdict-usbc-dataset.zip): Complete ZIP archive of all 6 CSVs, `usbc-dataset.json`, and `README.md`.
+- [devices.csv](https://plugverdict.com/exports/usbc/devices.csv): 32 device profiles (PDOs, PPS/AVS, 5 A needs, CC-pin bugs, Gen 2×2, DP Alt Mode, Thunderbolt).
+- [chargers.csv](https://plugverdict.com/exports/usbc/chargers.csv): 19 charger & host port profiles (multi-port GaN splits, VBUS resets, 12 V PDO, AVS/PPS ceilings).
+- [cables.csv](https://plugverdict.com/exports/usbc/cables.csv): 11 cable tiers (60/100/240 W EPR, e-marker, USB 3.2, active TB3 480 Mbps fallback, TB4/TB5, MagSafe 3).
+- [airlines_battery.csv](https://plugverdict.com/exports/usbc/airlines_battery.csv): 9 regulator & airline carry-on Wh limits, unit caps, overhead-bin bans, in-flight bans & 3C rules.
+- [port_symbols.csv](https://plugverdict.com/exports/usbc/port_symbols.csv): 10 official port and cable markings.
+- [anomalies.csv](https://plugverdict.com/exports/usbc/anomalies.csv): 12 structured hardware, protocol, cable, host, and airline traps.
+- [usb-c/data.json](https://plugverdict.com/usb-c/data.json): Compact frontend payload powering the live USB-C compatibility and power-bank checkers.
+- Pre-filled USB-C compatibility check: `https://plugverdict.com/usb-c/?d={device_id}&c={charger_id}&k={cable_id}`
+- Pre-filled airline power-bank check: `https://plugverdict.com/usb-c/power-bank-airline-limit/?a={authority_id}&mah={mah}`
+
 ## Core Reference Pages
 
 - [Interactive Plug & Voltage Checker](https://plugverdict.com/)
+- [Interactive USB-C Charger & Cable Checker](https://plugverdict.com/usb-c/)
+- [Airline Power-Bank mAh / Wh Limit Checker](https://plugverdict.com/usb-c/power-bank-airline-limit/)
+- [60 W vs 100 W vs 240 W USB-C Cables Guide](https://plugverdict.com/usb-c/60w-vs-100w-vs-240w-cables/)
 - [Dataset Overview & Downloads](https://plugverdict.com/data/)
 - [Visual Socket Identifier](https://plugverdict.com/identify/)
 - [World Plug & Voltage Map](https://plugverdict.com/map/)

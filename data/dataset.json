@@ -15,7 +15,7 @@
     "render_3d_url_template": "https://plugverdict.com/plugs/photo-{plug_lower}.webp",
     "render_3d_thumb_url_template": "https://plugverdict.com/plugs/photo-{plug_lower}-sm.webp",
     "cors_enabled": true,
-    "snapshot_date": "2026-12-11",
+    "snapshot_date": "2026-12-20",
     "license": "CC-BY-4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "attribution_text": "Electrical plug and voltage data from PlugVerdict (https://plugverdict.com/data/), licensed under CC BY 4.0.",
