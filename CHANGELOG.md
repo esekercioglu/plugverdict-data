@@ -8,6 +8,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Ongoing primary-source verification per row and per strict column; see [caveats](https://plugverdict.com/caveats/).
 
+## [2026-12-25]
+
+### Fixed
+- Corrected Type E / F / K mating and protective-earth rows in `data/compatibility.csv` (and mirrored in `data/dataset.json`):
+  - `F → E`, `K → E`, and `K → F` updated to `fits=FALSE` (protruding earth pins physically block insertion).
+  - `E → K` and `F → K` updated to `fits=TRUE, earth_preserved=FALSE` (both enter Danish Type K sockets while silently disconnecting earth).
+  - Updated `E → F` note to distinguish pure `CEE 7/6` from modern `CEE 7/7` hybrid plugs.
+  - Totals updated to **27 mating pairs** (15 diagonal + 12 off-diagonal) and **12 earth-dropping pairs**.
+- Synchronized `data/plug_types.csv` row `F` and Type E notes (`BE`, `CM`, `CZ`, `FR`, `MA`, `PL`) across `data/countries.csv`, `data/countries.json`, and `data/dataset.json`.
+
+### Changed
+- Enlarged the 15 CC BY 4.0 matte 3D plug renders in `renders-3d/` (`type-a.webp`–`type-o.webp`) to `800×800` WebP.
+- Refreshed `README.md`, `CITATION.cff`, and `llms.txt` to match the updated matrix and site exports.
+
 ## [2026-12-20]
 
 ### Added

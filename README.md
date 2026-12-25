@@ -13,7 +13,7 @@ Clean, normalized **CC BY 4.0** open datasets, 2D SVG icon pack, and matte 3D pl
 
 - **243 ISO 3166-1 countries & territories** (nominal voltage, mains frequency, current & legacy IEC sockets, regional overrides, and canonical `page_url`)
 - **15 IEC lettered plug types (`A`–`O`)** with pin counts, earthing metadata, **15 uniform light/dark-adaptive SVG icons**, and **15 uniform matte 3D plug renders (WebP + PNG ZIP)**
-- **225 plug-into-socket physical mating pairs** (28 fit; **13 fit while silently dropping protective earth**)
+- **225 plug-into-socket physical mating pairs** (27 fit; **12 fit while silently dropping protective earth**)
 - **28 travel appliance classes** (dual vs. single voltage, load type, wattage range, frequency sensitivity, earthing & medical flags)
 - **8 sub-national regional grid overrides** across 4 split-grid countries (`JP`, `BR`, etc.)
 - **USB-C Power Delivery, cables & airline power banks** — see [`usbc/README.md`](usbc/README.md) for anomaly breakdowns, 2025–2026 cabin bans (CAAC 3C, MLIT, MOLIT, SIA, Emirates), and cable tier tables
@@ -34,7 +34,7 @@ No API key, no rate limits, and `Access-Control-Allow-Origin: *` enabled on all 
 | `data/device_classes.csv` | CSV | 28 travel appliance classes. | https://plugverdict.com/exports/device_classes.csv |
 | `data/regions.csv` | CSV | 8 sub-national grid overrides. | https://plugverdict.com/exports/regions.csv |
 | `icons/type-{a..o}.svg` | SVG | 15 uniform IEC plug schematics (`prefers-color-scheme` light/dark adaptive). | https://plugverdict.com/exports/plugverdict-plug-icons-svg.zip |
-| `renders-3d/type-{a..o}.webp` | WebP / PNG | 15 cordless matte 3D plug renders (`400×400` WebP here; 512 px PNG + WebP ZIP on site). | https://plugverdict.com/exports/plugverdict-plug-renders-3d.zip |
+| `renders-3d/type-{a..o}.webp` | WebP / PNG | 15 cordless matte 3D plug renders (`800×800` WebP here; 512 px PNG + WebP ZIP on site). | https://plugverdict.com/exports/plugverdict-plug-renders-3d.zip |
 | `llms.txt` | Markdown | Machine-readable endpoint, schema, and URL-template guide for AI coding agents. | https://plugverdict.com/llms.txt |
 
 ---
@@ -89,7 +89,7 @@ compat = pd.read_csv("https://plugverdict.com/exports/compatibility.csv", keep_d
 
 ## Why Socket Compatibility ≠ Safe Earthing
 
-A plug physically entering a wall socket does **not** mean protective earth survives. Across the 28 mating pairs in `data/compatibility.csv`, **13 combinations fit while disconnecting earth**:
+A plug physically entering a wall socket does **not** mean protective earth survives. Across the 27 mating pairs in `data/compatibility.csv`, **12 combinations fit while disconnecting earth**:
 
 | Arriving plug | Wall socket | Outcome | Notes |
 |---|---|---|---|
@@ -102,10 +102,9 @@ A plug physically entering a wall socket does **not** mean protective earth surv
 | Type C | Type L | Fits, **earth lost** | A Type C plug has no earth pin at all, so nothing gets earthed in a Type L socket. Only matters if the thing you are plugging in needs one |
 | Type C | Type N | Fits, **earth lost** | A Type C plug has no earth pin at all, so nothing gets earthed in a Type N socket. Only matters if the thing you are plugging in needs one |
 | Type C | Type O | Fits, **earth lost** | A Type C plug has no earth pin at all, so nothing gets earthed in a Type O socket. Only matters if the thing you are plugging in needs one |
-| Type E | Type F | Fits, **earth lost** | A Type E plug expects an earth pin sticking out of the socket. A Type F socket hasn't got one, so it goes in and earths nothing. That mismatch is the whole reason the hybrid CEE 7/7 plug exists |
-| Type F | Type E | Fits, **earth lost** | A Type F plug takes its earth from clips on the side. A Type E socket earths through a pin instead, so nothing meets. That mismatch is the whole reason the hybrid CEE 7/7 plug exists |
-| Type K | Type E | Fits, **earth lost** | The Danish earth pin has nothing to touch in a French socket |
-| Type K | Type F | Fits, **earth lost** | The Danish earth pin has nothing to touch in a Schuko socket |
+| Type E | Type F | Fits, **earth lost** | A pure Type E plug (CEE 7/6) has no side earth clips for a Type F Schuko socket, so when it enters it earths nothing; modern European cords use the hybrid CEE 7/7 plug instead |
+| Type E | Type K | Fits, **earth lost** | A Type E plug's 4.8 mm pins enter a Danish Type K socket cleanly, but Type K expects a bottom earth pin on the plug, so earth is silently disconnected |
+| Type F | Type K | Fits, **earth lost** | A Type F Schuko (or CEE 7/7) plug enters a Danish Type K socket cleanly, but its side earth clips have nothing to touch, leaving the appliance unearthed |
 
 ---
 

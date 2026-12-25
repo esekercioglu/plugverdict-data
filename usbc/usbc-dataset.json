@@ -11,7 +11,7 @@
     "checker_url_template": "https://plugverdict.com/usb-c/?d={device_id}&c={charger_id}&k={cable_id}",
     "powerbank_url_template": "https://plugverdict.com/usb-c/power-bank-airline-limit/?a={authority_id}&mah={mah}",
     "cors_enabled": true,
-    "snapshot_date": "2026-12-20",
+    "snapshot_date": "2026-12-25",
     "license": "CC-BY-4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "attribution_text": "USB-C power delivery, cable, and airline power-bank data from PlugVerdict (https://plugverdict.com/usb-c/), licensed under CC BY 4.0.",

@@ -1,6 +1,6 @@
 # PlugVerdict
 
-> Open CC BY 4.0 world electrical plug, mains voltage, frequency, socket compatibility, earthing-loss, and travel appliance dataset covering 243 ISO 3166-1 territories, 15 IEC plug types (A–O), 225 plug-into-socket pairs (28 mating, 13 dropping protective earth), 28 device classes, 8 regional grid overrides across 4 countries, and 15 uniform SVG plug icons.
+> Open CC BY 4.0 world electrical plug, mains voltage, frequency, socket compatibility, earthing-loss, and travel appliance dataset covering 243 ISO 3166-1 territories, 15 IEC plug types (A–O), 225 plug-into-socket pairs (27 mating, 12 dropping protective earth), 28 device classes, 8 regional grid overrides across 4 countries, and 15 uniform SVG plug icons.
 
 All JSON, CSV, and SVG endpoints below are served statically with `Access-Control-Allow-Origin: *` (CORS enabled), zero authentication, and no rate limits.
 
@@ -20,8 +20,8 @@ All JSON, CSV, and SVG endpoints below are served statically with `Access-Contro
 
 - [plugverdict-plug-icons-svg.zip](https://plugverdict.com/exports/plugverdict-plug-icons-svg.zip): ZIP archive of all 15 uniform, centered SVG schematics (`type-a.svg` through `type-o.svg`) with `prefers-color-scheme` light/dark support.
 - Direct hotlinkable CORS-enabled SVG URLs: `https://plugverdict.com/plugs/type-a.svg` through `https://plugverdict.com/plugs/type-o.svg` (lowercase letter `a`–`o`).
-- [plugverdict-plug-renders-3d.zip](https://plugverdict.com/exports/plugverdict-plug-renders-3d.zip): ZIP archive of all 15 uniform matte 3D plug renders (`512×512` PNG + `400×400` WebP), cordless and unmarked, with ready-to-paste `render_alt` descriptions.
-- Direct hotlinkable CORS-enabled 3D WebP URLs: `https://plugverdict.com/plugs/photo-a.webp` through `https://plugverdict.com/plugs/photo-o.webp` (400 px) and `photo-{a..o}-sm.webp` (176 px).
+- [plugverdict-plug-renders-3d.zip](https://plugverdict.com/exports/plugverdict-plug-renders-3d.zip): ZIP archive of all 15 uniform matte 3D plug renders (`512×512` PNG + `800×800` WebP), cordless and unmarked, with ready-to-paste `render_alt` descriptions.
+- Direct hotlinkable CORS-enabled 3D WebP URLs: `https://plugverdict.com/plugs/photo-a.webp` through `https://plugverdict.com/plugs/photo-o.webp` (800 px) and `photo-{a..o}-sm.webp` (176 px).
 
 ## IEC Plug Visual Reference (Types A–O)
 
@@ -45,7 +45,7 @@ All JSON, CSV, and SVG endpoints below are served statically with `Access-Contro
 
 - Country row status counts: verified: 1, concordant: 149, partial: 59, conflict: 16, single_source: 15, unknown: 3.
 - Unverified or conflicting rows are published honestly with their reference difference rather than silently flattened. See [the caveats ledger](https://plugverdict.com/caveats/) or each country's `caveats_url`.
-- Physical fit does not guarantee safe voltage or protective earth: 13 mating plug/socket combinations drop the earth connection (`fits: true`, `earth_preserved: false` in `compatibility.csv` / `dataset.json`).
+- Physical fit does not guarantee safe voltage or protective earth: 12 mating plug/socket combinations drop the earth connection (`fits: true`, `earth_preserved: false` in `compatibility.csv` / `dataset.json`).
 
 ## Deep-Link URL Templates
 

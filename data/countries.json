@@ -15,7 +15,7 @@
     "render_3d_url_template": "https://plugverdict.com/plugs/photo-{plug_lower}.webp",
     "render_3d_thumb_url_template": "https://plugverdict.com/plugs/photo-{plug_lower}-sm.webp",
     "cors_enabled": true,
-    "snapshot_date": "2026-12-20",
+    "snapshot_date": "2026-12-25",
     "license": "CC-BY-4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "attribution_text": "Electrical plug and voltage data from PlugVerdict (https://plugverdict.com/data/), licensed under CC BY 4.0.",
@@ -444,7 +444,7 @@
       "human_verified": false,
       "page_url": "https://plugverdict.com/belgium/",
       "caveats_url": "https://plugverdict.com/caveats/#belgium",
-      "notes": "Belgium supplies 230 V, 50 Hz using recessed French-style Type E outlets with a protruding wall earth pin alongside Type C Europlugs. Standard CEE 7/7 European cords fit and earth normally, whereas pure German Type F plugs without the female earth pinhole enter without earthing.",
+      "notes": "Belgium supplies 230 V, 50 Hz using recessed French-style Type E outlets with a protruding wall earth pin alongside Type C Europlugs. Standard CEE 7/7 European cords fit and earth normally, whereas pure German Type F (CEE 7/4) plugs without the female earth pinhole are blocked by the protruding wall earth pin.",
       "regions": []
     },
     "BF": {
@@ -1120,7 +1120,7 @@
       "human_verified": false,
       "page_url": "https://plugverdict.com/cameroon/",
       "caveats_url": "https://plugverdict.com/caveats/#cameroon",
-      "notes": "Cameroon runs at 220 V, 50 Hz across Douala and Yaoundé using French Type E wall sockets and Type C two-pin outlets; pure German Schuko cords enter physically without grounding.",
+      "notes": "Cameroon runs at 220 V, 50 Hz across Douala and Yaoundé using French Type E wall sockets and Type C two-pin outlets; pure German Schuko (CEE 7/4) plugs without a female earth pinhole are blocked by the protruding wall earth pin (modern CEE 7/7 hybrid plugs fit and earth normally).",
       "regions": []
     },
     "CN": {
@@ -1321,7 +1321,7 @@
       "human_verified": false,
       "page_url": "https://plugverdict.com/czechia/",
       "caveats_url": "https://plugverdict.com/caveats/#czechia",
-      "notes": "Czechia uses 230 V, 50 Hz with Type E sockets featuring an upper earth pin (matching France and Slovakia) and Type C Europlug compatibility. Modern CEE 7/7 plugs earth normally; pure Type F Schuko plugs without the earth pin hole fit without connecting earth.",
+      "notes": "Czechia uses 230 V, 50 Hz with Type E sockets featuring an upper earth pin (matching France and Slovakia) and Type C Europlug compatibility. Modern CEE 7/7 plugs earth normally; pure Type F Schuko (CEE 7/4) plugs without the earth pin hole are blocked by the protruding wall earth pin.",
       "regions": []
     },
     "DE": {
@@ -1744,7 +1744,7 @@
       "human_verified": false,
       "page_url": "https://plugverdict.com/france/",
       "caveats_url": "https://plugverdict.com/caveats/#france",
-      "notes": "France uses 230 V, 50 Hz with recessed Type E sockets that carry an earth pin protruding from the wall outlet. Unprotected two-pin Europlug (Type C) cords enter directly without earth, while pure German Type F (Schuko) plugs without a French pin hole physically fit into Type E sockets only if they are modern CEE 7/7 hybrids — pure Type F loses its earth connection.",
+      "notes": "France uses 230 V, 50 Hz with recessed Type E sockets that carry an earth pin protruding from the wall outlet. Unprotected two-pin Europlug (Type C) cords enter directly without earth, while pure German Type F (CEE 7/4) plugs without a female earth pinhole are physically blocked by the protruding earth pin (modern CEE 7/7 hybrid cords have the pinhole and earth normally).",
       "regions": []
     },
     "GA": {
@@ -3123,7 +3123,7 @@
       "human_verified": false,
       "page_url": "https://plugverdict.com/morocco/",
       "caveats_url": "https://plugverdict.com/caveats/#morocco",
-      "notes": "Morocco supplies 220–230 V, 50 Hz using French Type E (earth pin protruding from socket) and ungrounded Type C outlets; pure German Schuko Type F plugs lose earth unless wired with a CEE 7/7 hybrid.",
+      "notes": "Morocco supplies 220–230 V, 50 Hz using French Type E (earth pin protruding from socket) and ungrounded Type C outlets; pure German Schuko (CEE 7/4) plugs without a female earth pinhole are blocked by the protruding wall earth pin unless wired with a CEE 7/7 hybrid.",
       "regions": []
     },
     "MC": {
@@ -4114,7 +4114,7 @@
       "human_verified": false,
       "page_url": "https://plugverdict.com/poland/",
       "caveats_url": "https://plugverdict.com/caveats/#poland",
-      "notes": "Poland runs on 230 V, 50 Hz using Type E sockets with a protruding wall earth pin (identical to France and Belgium) alongside Type C Europlug outlets. Most modern Polish extension strips and cords use CEE 7/7 hybrids, though pure German Type F plugs lose earth in Polish Type E sockets.",
+      "notes": "Poland runs on 230 V, 50 Hz using Type E sockets with a protruding wall earth pin (identical to France and Belgium) alongside Type C Europlug outlets. Most modern Polish extension strips and cords use CEE 7/7 hybrids, whereas pure German Type F (CEE 7/4) plugs without a female earth pinhole are blocked by the protruding wall earth pin.",
       "regions": []
     },
     "PM": {
